@@ -10,7 +10,7 @@ npm run build
 
 Set the production `baseURL` in `config/_default/hugo.yaml` before building. `doctor` checks the configured URL and base, `robots.txt`, sitemap availability, broken local links in the generated site, contact form integration values, analytics, and comments. Run it after the build to check generated links. Optional checks are `--html`, `--assets`, `--seo`, or `--all`.
 
-The build produces a static site with no runtime Node service. Configure the host to serve `public/` at the intended URL. GitHub Pages, Netlify, Cloudflare Pages, nginx, Caddy, and other static hosting setups can serve the output. Set the correct Hugo command and Node dependencies in the host build environment. Install a Hugo version at or above 0.172.2.
+The build produces a static site with no runtime Node service. Configure the host to serve `public/` at the intended URL. GitHub Pages, Netlify, Cloudflare Pages, nginx, Caddy, and other static hosting setups can serve the output. Set the correct Hugo command and Node dependencies in the host build environment. Install a Hugo version at or above 0.172.0.
 
 ## Feeds and indexing
 

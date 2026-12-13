@@ -1,6 +1,6 @@
 # Development
 
-Requirements are Node.js 22.23.4 or newer, Hugo Extended 0.172.2 or newer, standalone Dart Sass 1.109.0, and npm. Sass is not an npm dependency: Hugo invokes the `sass` executable from `PATH`. Install project packages with `npm ci`. For browser tests, install Playwright's Chromium browser (`npx playwright-core install chromium`). CI installs Chromium and its system dependencies.
+Requirements are Node.js 22.23.4 or newer, Hugo Extended 0.172.0 or newer, standalone Dart Sass 1.109.0, and npm. Sass is not an npm dependency: Hugo invokes the `sass` executable from `PATH`. Install project packages with `npm ci`. For browser tests, install Playwright's Chromium browser (`npx playwright-core install chromium`). CI installs Chromium and its system dependencies.
 
 Use `npm run serve` for Hugo development (port 4321, drafts included), `npm run build` for a production build and minification, and `npm run preview` to serve the existing output.
 

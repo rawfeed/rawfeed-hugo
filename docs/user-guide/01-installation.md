@@ -2,13 +2,19 @@
 
 ## Requirements
 
-- Hugo Extended 0.172.2 or newer
+- Hugo Extended 0.172.0 or newer
 - Node.js 22.23.4 or newer and npm
 - Standalone Dart Sass 1.109.0 available as `sass` on `PATH` (not an npm dependency)
 - `zip` for the backup command
 - Playwright Chromium for local browser tests
 
 CI uses Node 24, Hugo Extended 0.172.2, standalone Dart Sass 1.109.0, and installs Chromium plus its system dependencies. Set `RAWFEED_HUGO` to use a different Hugo executable.
+
+## Install Hugo
+
+Choose your operating system in the official guide and follow the steps for Hugo Extended. [Official Hugo installation guide](https://gohugo.io/installation/)
+
+In the terminal where you will run RAWFeed, use `hugo version` to confirm that the version on your `PATH` is 0.172.0 or newer. If you installed Hugo in a separate location, set `RAWFEED_HUGO` to the path to that executable.
 
 ## Run the checked-in site
 
