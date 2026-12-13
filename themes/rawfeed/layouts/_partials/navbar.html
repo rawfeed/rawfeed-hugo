@@ -12,10 +12,8 @@
 <div class="topline"><span>[ <a href="{{ .Site.Home.RelPermalink }}">{{ $nav.menu.home.title | default "/home" }}</a> ] {{ $location }}</span>
 <div class="preferences">
 {{ if gt (len hugo.Sites) 1 }}
-<div class="lang-switch" data-lang-switch>
-{{ range hugo.Sites }}{{ $target := .Home }}{{ range $.AllTranslations }}{{ if eq .Language.Name $target.Language.Name }}{{ $target = . }}{{ end }}{{ end }}
-<a href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale | default .Language.Name }}" data-lang="{{ .Language.Name }}"{{ if eq .Language.Name $.Language.Name }} aria-current="page"{{ end }}>{{ .Language.Name }}</a>
-{{ end }}</div><span aria-hidden="true">·</span>
+{{ partial "lang-switch.html" (dict "page" . "label" ($nav.language.label | default "Language") "layout" $layout) }}
+<span aria-hidden="true">·</span>
 {{ end }}
 <button type="button" id="toggle-theme" class="theme-toggle text-link" aria-label="{{ $nav.theme_toggle | default "Toggle light/dark theme" }}" aria-pressed="false"><span class="theme-target-dark">[ {{ $nav.theme_dark | default "dark" }} ]</span><span class="theme-target-light">[ {{ $nav.theme_light | default "light" }} ]</span></button>
 </div></div>

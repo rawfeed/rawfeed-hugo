@@ -1,0 +1,28 @@
+{{ $page := .page }}
+{{ $current := $page.Language }}
+<nav class="lang-switch" aria-label="{{ .label }}">
+  <details>
+    <summary class="text-link" aria-label="{{ .label }}: {{ $current.Label | default $current.Name }}">[ {{ upper $current.Name }} ]</summary>
+    <ul class="lang-switch__list">
+      {{ range hugo.Sites }}
+        {{ $language := .Language }}
+        {{ $locale := $language.Locale | default $language.Name }}
+        {{ $name := $language.Label | default $language.Name }}
+        <li>
+          {{ if eq $language.Name $current.Name }}
+            <span class="lang-switch__current" lang="{{ $locale }}" aria-current="true">{{ $name }}</span>
+          {{ else }}
+            {{ $target := .Home }}
+            {{ if eq $.layout "blog/post" }}
+              {{ with .GetPage "/blog" }}{{ $target = . }}{{ end }}
+            {{ end }}
+            {{ range $page.Translations }}
+              {{ if eq .Language.Name $language.Name }}{{ $target = . }}{{ end }}
+            {{ end }}
+            <a href="{{ $target.RelPermalink }}" lang="{{ $locale }}" hreflang="{{ $locale }}">{{ $name }}</a>
+          {{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </details>
+</nav>
