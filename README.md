@@ -18,23 +18,24 @@
 
 ## Quick start
 
-Install Hugo Extended 0.172.0 or newer, Node.js 22.23.4 or newer, and standalone Dart Sass 1.109.0. Put Hugo and Sass on your PATH. [Official Hugo installation guide](https://gohugo.io/installation/)
+Install Git, curl, Hugo Extended 0.172.0 or newer, Node.js 22.23.4 or newer, npm, and standalone Dart Sass 1.109.0. Put Hugo and Sass on your PATH. [Official Hugo installation guide](https://gohugo.io/installation/)
 
-Clone or download this repository, open its directory, and run the development server.
+Then run the installer from the directory where you want your site created:
 
 ```sh
-npm ci
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)"
+cd rawfeed-hugo
 npm run serve
 ```
 
-Open [http://localhost:4321](http://localhost:4321). Write posts in `content/blog/`, edit the home page in `content/_index.md`, and customize the theme in `config/_default/params.yaml`. Run `npm run rawfeed` to list the available commands.
+The installer asks for a destination (default: `rawfeed-hugo`), creates a clean site without Git history, developer documentation, or tests, and installs npm dependencies. Pass a destination after `--` to skip the prompt. Open [http://localhost:4321](http://localhost:4321). Write posts in `content/blog/`, edit the home page in `content/_index.md`, and customize the theme in `config/_default/params.yaml`. Run `npm run rawfeed` to list the available commands.
 
 Before publishing, set `baseURL` in `config/_default/hugo.yaml` to your public site URL. Run `npm run build` to generate the site in `public/`. Use `npm run preview` to inspect that output locally.
 
 ## Documentation
 
-- [User guides and command reference](docs/README.md)
-- [Developer setup and workflow](DEVELOPMENT.md)
-- [Content and shortcodes](docs/user-guide/03-content.md)
-- [Configuration](docs/user-guide/04-configuration.md)
-- [Deployment](docs/user-guide/05-deployment.md)
+- [User guides and command reference](https://rawfeed.github.io/rawfeed-hugo/docs/)
+- [Developer setup and workflow](https://github.com/rawfeed/rawfeed-hugo/blob/main/DEVELOPMENT.md)
+- [Content and shortcodes](https://rawfeed.github.io/rawfeed-hugo/docs/user-guide/03-content/)
+- [Configuration](https://rawfeed.github.io/rawfeed-hugo/docs/user-guide/04-configuration/)
+- [Deployment](https://rawfeed.github.io/rawfeed-hugo/docs/user-guide/05-deployment/)
