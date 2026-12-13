@@ -1,0 +1,30 @@
+{{ if hugo.IsProduction }}
+{{ $service := .Site.Params.services }}
+{{ $consent := (partial "screen.html" .).footer.footer.consent }}
+{{ $items := slice }}
+{{ if and $service.google.analytics.enable $service.google.analytics.id }}
+  {{ $script := resources.Get "scripts/core/analytics.js" | resources.Copy "assets/js/analytics.js" }}
+  {{ $items = $items | append (dict "src" $script.RelPermalink "attrs" (dict "data-id" $service.google.analytics.id "data-domain" ((urls.Parse .Site.BaseURL).Host))) }}
+{{ end }}
+{{ if and $service.plausible.enable $service.plausible.domain }}
+  {{ $host := $service.plausible.host | default "https://plausible.io" }}
+  {{ if findRE "^https://[A-Za-z0-9.:-]+$" $host }}{{ $items = $items | append (dict "src" (printf "%s/js/script.js" $host) "attrs" (dict "data-domain" $service.plausible.domain "defer" "")) }}{{ end }}
+{{ end }}
+{{ if and $service.umami.enable $service.umami.website_id }}
+  {{ $host := $service.umami.host | default "https://cloud.umami.is" }}
+  {{ if findRE "^https://[A-Za-z0-9.:-]+$" $host }}{{ $items = $items | append (dict "src" (printf "%s/script.js" $host) "attrs" (dict "data-website-id" $service.umami.website_id "defer" "")) }}{{ end }}
+{{ end }}
+{{ if and $service.goatcounter.enable $service.goatcounter.code }}
+  {{ $host := $service.goatcounter.host | default (printf "https://%s.goatcounter.com" (urlize $service.goatcounter.code)) }}
+  {{ if findRE "^https://[A-Za-z0-9.:-]+$" $host }}{{ $items = $items | append (dict "src" "https://gc.zgo.at/count.js" "attrs" (dict "data-goatcounter" (printf "%s/count" $host) "async" "")) }}{{ end }}
+{{ end }}
+{{ if $items }}
+{{ if $consent.enable }}
+  {{ $script := resources.Get "scripts/core/consent.js" | resources.Copy "assets/js/consent.js" }}
+  <script type="application/json" id="analytics-items">{{ $items | jsonify | safeJS }}</script>
+  <script src="{{ $script.RelPermalink }}" data-title="{{ $consent.message }}" data-accept="{{ $consent.accept }}" data-decline="{{ $consent.decline }}" data-label="{{ $consent.label }}" defer></script>
+{{ else }}
+  {{ $script := resources.Get "scripts/core/analytics-loader.js" | resources.Copy "assets/js/analytics_loader.js" }}
+  <script src="{{ $script.RelPermalink }}" data-items="{{ $items | jsonify }}" defer></script>
+{{ end }}
+{{ end }}{{ end }}

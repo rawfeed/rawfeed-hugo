@@ -1,0 +1,18 @@
+{{ $post := (partial "screen.html" .).blog.blog.post }}
+<article id="post" class="post" itemscope itemtype="https://schema.org/BlogPosting"><div class="row">
+<header class="post-header">
+<h1 class="post-title p-name" itemprop="headline"><span class="post-title__mark" aria-hidden="true">»</span><span>{{ .Title }}</span></h1>
+<div class="post-meta"><div class="post-meta__item"><span class="post-meta__label">{{ $post.date_label }}</span>
+<time class="post-meta__value dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" itemprop="datePublished">{{ time.Format ":date_long" .Date }}</time></div>
+{{ with .Params.author }}<div class="post-meta__item"><span class="post-meta__label">{{ $post.author }}</span> <span class="post-meta__value p-author">{{ . }}</span></div>{{ end }}
+{{ if $post.reading_time.enable }}<div class="post-reading_time">[ {{ index $post.reading_time.message 0 }} {{ math.Max 1 (div .WordCount $post.reading_time.words_per_minute) }} {{ index $post.reading_time.minutes_label 1 }} ]</div>{{ end }}
+</div></header>
+<div class="post-content e-content markdown-content" itemprop="articleBody">{{ .Content }}</div>
+<footer class="post-footer"><div class="post-meta">
+{{ with .Params.update_date }}<div class="post-meta__item"><span class="post-meta__label">{{ $post.updated_on }}</span> <time>{{ time.Format ":date_long" . }}</time></div>{{ end }}
+{{ with .Params.tags }}<div class="post-meta__item post-footer__tags"><span class="post-meta__label">{{ $post.tags_label }}</span>{{ partial "tags.html" $ }}</div>{{ end }}
+</div></footer></div>
+<div class="post-end"><span>//// {{ $post.end_of_post }} ////</span></div>
+{{ partial "comments.html" . }}
+{{ if $post.related_posts.enable }}{{ with first 5 (.Site.RegularPages.Related .) }}<div class="related-posts"><h2 class="related-posts-title">[ {{ $post.related_posts.title }} ]</h2><ul class="related-posts-list">{{ range . }}<li class="related-posts-list__item"><time class="related-posts-list__meta">{{ time.Format ":date_long" .Date }}</time> <a class="related-posts-list__link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></div>{{ end }}{{ end }}
+</article>

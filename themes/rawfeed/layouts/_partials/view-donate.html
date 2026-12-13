@@ -1,0 +1,17 @@
+{{ $donate := (partial "screen.html" .).donate.donate }}
+<div id="donation" class="donation py-5"><div class="container">
+<div class="row justify-content-center mb-5"><div class="col-lg-8 text-center"><h1 class="display-5 fw-bold mb-3 donation__title">{{ $donate.title | safeHTML }}</h1><p class="mb-0 donation__description">{{ $donate.description | safeHTML }}</p></div></div>
+<div class="row mt-5"><div class="col donation__content markdown-content">{{ .Content }}</div></div>
+<div class="donation-list d-flex flex-column gap-4">{{ range $donate.services }}
+{{ $copyable := or (eq (lower .name) "pix") (in (lower .name) "bitcoin") }}
+<div class="donation__box"><div class="row align-items-center g-4">
+<div class="col-md-2 col-12 text-center"><img class="img-fluid donation__logo" src="{{ partial "url.html" .logo }}" loading="lazy" decoding="async" alt="{{ .name }}"></div>
+<div class="col-md-7 col-12"><h2 class="mb-2 text-capitalize donation__service__name">{{ .name }}</h2><div class="mb-4 donation__service__description">{{ .description | markdownify }}</div>
+{{ if not $copyable }}<a class="fw-bold donation__btn" href="{{ .address }}" target="_blank" rel="noopener">Open</a>{{ end }}</div>
+<div class="col-md-3 col-12 text-center">{{ with .qrcode }}<img src="{{ partial "url.html" . }}" loading="lazy" decoding="async" class="img-fluid clickable-qr donation__qr" alt="QR code" data-bs-toggle="modal" data-bs-target="#qrModal" data-qr="{{ partial "url.html" . }}">{{ end }}</div>
+</div>{{ if $copyable }}<div class="row"><div class="col-12 mt-4 donation__offset_input"><div class="input-group">
+<span class="input-group-text donation__input__label">{{ cond (eq (lower .name) "pix") $donate.input.label.key $donate.input.label.address }}</span>
+<input type="text" class="form-control donation__address" value="{{ .address }}" readonly><button class="fw-bold donation__btn donation__btn--copy" data-copy="{{ .address }}">{{ $donate.copy_button.text }}</button>
+</div></div></div>{{ end }}</div>
+{{ end }}</div></div></div>
+<div class="modal fade" id="qrModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content bg-transparent border-0 text-center"><img id="qrModalImg" class="img-fluid rounded shadow" alt="Donation QR code"></div></div></div>

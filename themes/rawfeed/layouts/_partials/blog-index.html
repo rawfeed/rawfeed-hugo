@@ -1,0 +1,26 @@
+{{ $posts := where .Site.RegularPages "Params.rawfeed_layout" "blog/post" }}
+{{ $blog := (partial "screen.html" .).blog.blog }}
+{{ $settings := .Params.pagination | default dict }}
+{{ $size := $settings.per_page | default .Site.Params.posts_per_page | default 50 }}
+{{ $field := $settings.sort_field | default .Site.Params.post_sort_field | default "date" }}
+{{ $reverse := .Site.Params.post_sort_reverse }}
+{{ if isset $settings "sort_reverse" }}{{ $reverse = $settings.sort_reverse }}{{ end }}
+{{ $order := cond (eq $reverse false) "asc" "desc" }}
+{{ if eq $field "date" }}{{ $posts = $posts.ByDate }}{{ if eq $order "desc" }}{{ $posts = $posts.Reverse }}{{ end }}
+{{ else }}{{ $posts = $posts.ByParam $field }}{{ if eq $order "desc" }}{{ $posts = $posts.Reverse }}{{ end }}{{ end }}
+{{ $count := len $posts }}
+{{ $pager := false }}
+{{ $enabled := true }}{{ if isset $settings "enabled" }}{{ $enabled = $settings.enabled }}{{ end }}
+{{ if and .Site.Params.pagination_enabled $enabled }}
+  {{ $limit := $settings.limit | default .Site.Params.post_pagination_limit }}
+  {{ if and $limit (gt (int $limit) 0) }}{{ $posts = first (mul (int $limit) (int $size)) $posts }}{{ end }}
+  {{ if gt (len $posts) (int $size) }}{{ $pager = .Paginate $posts (int $size) }}{{ $posts = $pager.Pages }}{{ end }}
+{{ end }}
+<div id="blog" class="blog"><div id="posts"><h2 class="blog-subtitle">[ {{ $blog.subtitle }}: {{ $count }} ]</h2>
+{{ if $posts }}<ul class="blog-list">{{ range $posts }}{{ partial "post-item.html" . }}{{ end }}</ul>{{ end }}
+{{ with $pager }}<nav class="paginator">
+{{ with .Prev }}<a href="{{ .URL }}">{{ $blog.pagination.newer_text }}</a>{{ end }}
+{{ index $blog.pagination.counter 0 }} {{ .PageNumber }} {{ index $blog.pagination.counter 1 }} {{ .TotalPages }}
+{{ with .Next }}<a href="{{ .URL }}">{{ $blog.pagination.older_text }}</a>{{ end }}
+</nav>{{ end }}
+</div></div>

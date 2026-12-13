@@ -1,0 +1,64 @@
+---
+title: Welcome to Astro!
+description: Welcome to the RAWFeed Astro sample page
+author: William C. Canin
+date: 2026-12-12T13:45:34-03:00
+update_date: 2026-12-12T13:48:11-03:00
+comments: false
+tags:
+  - welcome
+  - astro
+  - example
+toc:
+  enable: true
+rawfeed_layout: blog/post
+---
+
+You’ll find this post in the `_posts` directory. Edit it and save the file: the development server reloads the page with your changes.
+
+To start the local development server on port 4321, run:
+
+```bash
+npm run serve
+```
+
+Posts are Markdown files (`.md`) stored in the `_posts` directory. Each file starts with a frontmatter written in YAML, which defines metadata such as its layout, title, description, and publication date. Files in `_drafts` are shown only while you are developing.
+
+For example:
+
+```yaml
+---
+layout: blog/post
+title: Merry Christmas!
+date: 2026-25-12 00:00:45 -0300
+description: May the spirit of Christmas enter your life.
+author: null
+comments: false
+toc:
+  enable: true
+update_date: null
+categories: [christmas]
+tags: [party, celebration]
+---
+```
+
+RAWFeed-astro highlights code snippets. You can write code blocks directly in Markdown using backticks:
+
+
+```javascript {linenos=true}
+function printHi(name) {
+  console.log(`Hi, ${name}`);
+}
+
+printHi("Rawfeed");
+// prints 'Hi, Rawfeed' to the console.
+```
+
+
+RAWFeed-astro is built with Astro, which generates a static site: fast and flexible websites with no server to maintain.
+
+Check out the [Astro documentation](https://docs.astro.build/) to learn more about what you can do with the framework.
+
+You can also explore the source code and contribute on [Astro’s GitHub repository](https://github.com/withastro/astro).
+
+If you have questions, visit the [official Astro community](https://astro.build/chat/).

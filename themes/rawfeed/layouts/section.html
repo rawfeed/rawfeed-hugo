@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ if eq .Section "pub" }}{{ partial "view-pub.html" . }}
+{{ else }}
+{{ if eq .Section "blog" }}{{ partial "blog-index.html" . }}
+{{ else if eq .Section "pixels" }}
+<section class="pixels"><div class="pixels-description"><span>» </span>{{ .Description | markdownify }}</div>
+<h1 class="pixels-title">[ pixels: {{ len .RegularPages }} ]</h1>
+<div class="pixels-grid">{{ range .RegularPages.ByDate.Reverse }}
+<a href="{{ .RelPermalink }}"><div class="pixels-item"><div class="pixels-overlay-card">
+<img src="{{ relURL (strings.TrimPrefix "/" .Params.image.path) }}" alt="{{ .Title }}" decoding="async">
+<div class="overlay"><div class="text-center overlay-content"><small class="date">{{ time.Format ":date_long" .Date }}</small><p class="mb-0 desc">{{ truncate 50 .Plain }}</p></div></div>
+</div></div></a>{{ end }}</div>
+</section>
+{{ else }}{{ .Content }}{{ end }}
+{{ end }}
+{{ end }}

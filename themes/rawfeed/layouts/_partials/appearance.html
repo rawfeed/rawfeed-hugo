@@ -1,0 +1,15 @@
+{{ $font := index (split .Site.Params.default.font.style ",") 0 | replaceRE "[\"']" "" | lower | urlize }}
+{{ if in (slice "ubuntu" "inconsolata" "jetbrains-mono" "roboto-mono" "open-sans" "suse-mono") $font }}
+<link rel="stylesheet" href="{{ printf "assets/fonts/%s/%s.css" $font $font | relURL }}">
+{{ end }}
+{{ if and (eq .Params.rawfeed_layout "resume") (ne $font "open-sans") }}<link rel="stylesheet" href="{{ "assets/fonts/open-sans/open-sans.css" | relURL }}">{{ end }}
+{{ $colors := .Site.Params.colors }}
+{{ $rules := "" }}
+{{ range slice "light" "dark" }}
+  {{ $palette := index $colors.palette . }}
+  {{ $vars := dict "primary-color" (index $colors.accent .) "bg-color" $palette.background "text-color" $palette.text "text-muted-color" $palette.muted "border-color" $palette.border }}
+  {{ $rule := "" }}
+  {{ range $var, $value := $vars }}{{ if and $value (findRE "^#[a-fA-F0-9]{3,8}$" $value) }}{{ $rule = printf "%s--%s:%s;" $rule $var $value }}{{ end }}{{ end }}
+  {{ $rules = printf "%shtml[data-theme=%s]{%s}" $rules . $rule }}
+{{ end }}
+<style>{{ $rules | safeCSS }}</style>

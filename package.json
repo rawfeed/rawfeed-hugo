@@ -1,0 +1,35 @@
+{
+  "name": "rawfeed-hugo",
+  "version": "1.0.0",
+  "description": "RAWFeed theme and site for Hugo",
+  "scripts": {
+    "rawfeed": "node scripts/rawfeed.mjs",
+    "build": "node scripts/rawfeed.mjs build",
+    "serve": "node scripts/rawfeed.mjs serve",
+    "preview": "node scripts/rawfeed.mjs preview",
+    "test": "npm run build && node --test",
+    "hugo": "node scripts/rawfeed.mjs hugo"
+  },
+  "keywords": [],
+  "author": "William Canin <william.costa.canin@gmail.com> (https://williamcanin.github.io/)",
+  "license": "CC-BY-4.0",
+  "type": "module",
+  "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "gray-matter": "^4.0.3",
+    "html-minifier-terser": "^7.2.0",
+    "sharp": "^0.35.6",
+    "terser": "^5.51.4",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

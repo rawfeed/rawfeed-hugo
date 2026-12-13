@@ -1,0 +1,7 @@
+{{ $screen := hugo.Data.screen }}
+{{ with index hugo.Data "locales" }}
+  {{ with index . $.Language.Name }}
+    {{ $screen = merge $screen . }}
+  {{ end }}
+{{ end }}
+{{ return $screen }}

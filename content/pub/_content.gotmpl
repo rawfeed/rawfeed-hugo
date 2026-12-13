@@ -1,0 +1,14 @@
+{{ range os.ReadDir "static/pub" }}
+  {{ if and .IsDir (not (findRE "^[._]" .Name)) }}
+    {{ template "rawfeed-pub-directory" (dict "adapter" $ "path" .Name) }}
+  {{ end }}
+{{ end }}
+{{ define "rawfeed-pub-directory" }}
+  {{ $directory := printf "pub/%s" .path }}
+  {{ .adapter.AddPage (dict "kind" "page" "path" .path "title" (printf "Index of /%s/" $directory) "params" (dict "directory" $directory "rawfeed_layout" "pub")) }}
+  {{ range os.ReadDir (printf "static/%s" $directory) }}
+    {{ if and .IsDir (not (findRE "^[._]" .Name)) }}
+      {{ template "rawfeed-pub-directory" (dict "adapter" $.adapter "path" (printf "%s/%s" $.path .Name)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}

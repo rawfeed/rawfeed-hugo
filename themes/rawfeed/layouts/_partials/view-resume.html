@@ -1,0 +1,39 @@
+{{ $resume := (partial "screen.html" .).resume }}
+{{ if eq $resume.full_name "John A. Doe" }}<p class="resume-notice">Sample résumé. Edit <strong>data/screen/resume.yaml</strong> with your information.</p>{{ end }}
+<div class="resume" style="--resume-width:{{ .Site.Params.default.width | default 860 }}px">
+<div id="print-this" class="resume-content"><header class="resume-header">
+<h1 class="resume-content__name">{{ $resume.full_name | safeHTML }}</h1>
+{{ if $resume.buttons.print.enable }}<button type="button" id="btn-print" class="resume-header__btn-print">{{ $resume.buttons.print.text }}</button>{{ end }}
+</header><div class="resume-columns">
+<div class="resume-content__sidebar">
+{{ if $resume.photo.space }}<div class="photo"></div>{{ end }}
+{{ range slice "contact" "personal_details" "languages" "education" "skills" }}
+{{ $key := . }}{{ with index $resume.sidebar . }}{{ if .enable }}
+<section class="section {{ if eq $key "contact" }}resume-contact{{ else }}{{ $key }}{{ end }}"><h2 class="section-title">{{ .caption | safeHTML }}</h2>
+{{ range .items }}<div class="section-item">{{ with .key | default .title }}<span class="section-item__title">{{ . | safeHTML }}</span>{{ end }}{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .value | safeHTML }}</a>{{ else }}{{ .value | safeHTML }}{{ end }}</div>{{ end }}
+{{ range .names }}<div class="section-item">{{ .value | safeHTML }}</div>{{ end }}
+{{ range .section }}<div class="section-item">
+{{ if eq $key "education" }}<div class="item degree">{{ .degree | safeHTML }}</div><div class="item university">{{ if .link }}<a href="{{ .link }}">{{ .university | safeHTML }}</a>{{ else }}{{ .university | safeHTML }}{{ end }}</div><span class="item time">{{ .time | safeHTML }}</span>
+{{ else }}<div class="group">{{ .group }}:</div><div class="tools">{{ range $i, $tool := .tools }}{{ if $i }}, {{ end }}<span class="tool">{{ $tool }}</span>{{ end }}</div>{{ end }}
+</div>{{ end }}
+</section>{{ end }}{{ end }}{{ end }}
+</div><div class="resume-content__body">
+{{ range slice "summary" "experience" "certificates" "publications" "projects" "volunteering" "markdown" }}
+{{ $key := . }}{{ with index $resume.body . }}{{ if .enable }}
+<section class="section {{ $key }}"><h2 class="section-title">{{ .caption | safeHTML }}</h2>
+{{ with .content }}<div class="section-content">{{ . | markdownify }}</div>{{ end }}
+{{ range .section }}<div class="section-item">
+{{ if or (eq $key "experience") (eq $key "volunteering") }}
+<div class="role-company"><span class="role">{{ .role }}</span> — {{ if .link }}<a class="company" href="{{ .link }}">{{ .company }}</a>{{ else }}<span class="company">{{ .company }}</span>{{ end }} <span class="time">{{ .time }}</span>{{ with .description }}<div class="description">{{ . | safeHTML }}</div>{{ end }}</div>
+{{ else if eq $key "certificates" }}
+<div class="title">{{ if .certificate }}<a href="{{ .certificate }}">{{ .course }}</a>{{ else }}<strong>{{ .course }}</strong>{{ end }} <small>{{ .certificate }}</small></div>
+<div class="period">{{ .period.year }}{{ with .period.hours }} — {{ . }}{{ end }}</div>
+<div class="company">{{ if .company.site }}<a href="{{ .company.site }}">{{ .company.name }}</a>{{ else }}{{ .company.name }}{{ end }}</div>
+{{ else if eq $key "publications" }}
+<div class="title">{{ .title }}{{ with .link }} <a href="{{ . }}">{{ . }}</a>{{ end }}</div><div class="authors">{{ .authors }}</div><div class="conference">{{ .conference }}</div>
+{{ else }}
+<div class="role-company">{{ if .link }}<a class="role" href="{{ .link }}">{{ .role }}</a>{{ else }}<span class="role">{{ .role }}</span>{{ end }}</div>
+{{ end }}
+{{ with .details }}<div class="details">{{ . | markdownify }}</div>{{ end }}
+</div>{{ end }}</section>{{ end }}{{ end }}{{ end }}
+</div></div></div></div>

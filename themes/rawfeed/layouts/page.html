@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $layout := partial "layout.html" . }}
+{{ if eq $layout "blog/post" }}{{ partial "post.html" . }}
+{{ else if eq $layout "blog/archive" }}{{ partial "archive.html" . }}
+{{ else if eq $layout "pixels/post" }}
+<article class="pixel"><div class="row"><header class="pixel-header"><h1 class="pixel-title p-name">» {{ .Title }}</h1>
+<div class="row pixel-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time></div>
+{{ with .Params.image }}<div class="pixel-image"><figure style="--pixel-image-width:{{ .width }}"><img src="{{ relURL (strings.TrimPrefix "/" .path) }}" alt="{{ $.Title }}" decoding="async" fetchpriority="high">{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></div>{{ end }}
+</header><div class="e-content pixel-content markdown-content">{{ .Content }}</div></div></article>
+{{ else if templates.Exists (printf "_partials/view-%s.html" $layout) }}{{ partial (printf "view-%s.html" $layout) . }}
+{{ else }}
+<article class="{{ $layout }} page"><h1 class="page-title">» {{ .Title }}</h1><div class="page-content markdown-content">{{ .Content }}</div></article>
+{{ end }}
+{{ end }}

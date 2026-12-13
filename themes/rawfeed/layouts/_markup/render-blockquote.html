@@ -1,0 +1,3 @@
+{{ if and (eq .Type "alert") .Page.Site.Params.github_alerts }}
+<div class="markdown-alert markdown-alert-{{ .AlertType }}"><p class="markdown-alert-title">{{ .AlertTitle | default (title .AlertType) }}</p>{{ .Text }}</div>
+{{ else }}<blockquote>{{ .Text }}</blockquote>{{ end }}

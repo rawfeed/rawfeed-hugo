@@ -1,0 +1,1 @@
+{{ with .GetTerms "tags" }}<ul class="post-tags">{{ range .ByLinkTitle }}<li class="post-tags__item"><a class="post-tags__link p-category" href="{{ .RelPermalink }}"><span class="post-tags__hash" aria-hidden="true">#</span>{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}

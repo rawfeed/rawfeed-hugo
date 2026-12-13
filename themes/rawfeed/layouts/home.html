@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ partial "outputs.html" . }}
+{{ if and .Site.Params.home_blog .Site.Params.blog_enabled }}{{ partial "blog-index.html" . }}{{ else }}{{ partial "home.html" . }}{{ end }}
+{{ end }}

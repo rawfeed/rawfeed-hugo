@@ -1,0 +1,40 @@
+baseURL: /
+title: rawfeed
+theme: rawfeed
+defaultContentLanguage: en-us
+timeZone: America/Sao_Paulo
+languages:
+  en-us:
+    locale: en-US
+    label: English
+    weight: 1
+  pt-br:
+    locale: pt-BR
+    label: Português
+    weight: 2
+disableDefaultLanguageRedirect: true
+disableKinds:
+  - rss
+enableRobotsTXT: true
+taxonomies:
+  tag: tags
+  category: categories
+permalinks:
+  taxonomy:
+    tags: /blog/tags/
+    categories: /blog/categories/
+  term:
+    tags: /blog/tags/:slug/
+    categories: /blog/categories/:slug/
+pagination:
+  pagerSize: 50
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+        title: true
+  highlight:
+    noClasses: true

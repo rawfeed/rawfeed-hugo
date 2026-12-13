@@ -1,0 +1,10 @@
+{{ $social := (partial "screen.html" .page).socials.socials }}
+{{ if and $social.enable $social.icons.enable (eq ($social.icons.position | default "navbar") .position) }}
+<div class="social-icons social-icons--{{ .position }}">
+{{ range $social.links }}{{ if .icon }}
+  {{ $item := . }}
+  {{ with index hugo.Data.fontawesome .icon }}
+  <a class="social-icon" href="{{ $item.url }}" title="{{ $item.title }}" aria-label="{{ $item.title }}" target="_blank" rel="noopener noreferrer">{{ . | safeHTML }}</a>
+  {{ end }}
+{{ end }}{{ end }}
+</div>{{ end }}

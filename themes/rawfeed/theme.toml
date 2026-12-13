@@ -1,0 +1,4 @@
+name = "RAWFeed"
+license = "CC-BY-4.0"
+description = "RAWFeed theme for Hugo"
+min_version = "0.172.2"

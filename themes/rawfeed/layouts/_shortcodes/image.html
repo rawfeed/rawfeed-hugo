@@ -1,0 +1,7 @@
+{{ $align := .Get "align" }}
+{{ $width := .Get "width" | default "auto" }}
+{{ if findRE "^[0-9]+$" (string $width) }}{{ $width = printf "%spx" $width }}{{ end }}
+<figure class="img-include-wrapper{{ with $align }} img-include-align-{{ . }}{{ end }}" style="width:{{ $width }}">
+<img src="{{ partial "url.html" (.Get "src") }}" alt="{{ .Get "title" | default (.Get "caption") }}" loading="{{ .Get "loading" | default "lazy" }}" decoding="{{ .Get "decoding" | default "async" }}"{{ with .Get "img_width" }} width="{{ . }}"{{ end }}{{ with .Get "img_height" }} height="{{ . }}"{{ end }}{{ with .Get "fetchpriority" }} fetchpriority="{{ . }}"{{ end }} style="{{ printf "display:block;width:100%%;height:%s;border-radius:%vpx;border:1px solid %s" (.Get "height" | default "auto") (.Get "border-radius" | default 0) (.Get "border-color" | default "#ddd") | safeCSS }}">
+{{ with .Get "caption" }}<figcaption class="img-include-caption">{{ . }}</figcaption>{{ end }}
+</figure>

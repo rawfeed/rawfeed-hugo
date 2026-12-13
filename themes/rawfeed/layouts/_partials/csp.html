@@ -1,0 +1,37 @@
+{{ if hugo.IsProduction }}
+{{ $services := .Site.Params.services }}
+{{ $csp := $services.csp }}
+{{ $script := slice "'self'" }}
+{{ $connect := slice "'self'" }}
+{{ $frame := slice "'self'" }}
+{{ $form := partial "captcha.html" . }}
+{{ if and $form.enabled (eq $form.provider "turnstile") }}
+{{ $script = $script | append "https://challenges.cloudflare.com" }}
+{{ $connect = $connect | append "https://challenges.cloudflare.com" }}
+{{ $frame = $frame | append "https://challenges.cloudflare.com" }}
+{{ end }}
+{{ if and $services.google.analytics.enable $services.google.analytics.id }}
+{{ $script = $script | append "https://www.googletagmanager.com" }}
+{{ $connect = $connect | append "https://*.google-analytics.com" "https://*.analytics.google.com" "https://www.googletagmanager.com" }}
+{{ end }}
+{{ range $item := slice (dict "service" $services.plausible "fallback" "https://plausible.io") (dict "service" $services.umami "fallback" "https://cloud.umami.is") }}
+{{ if $item.service.enable }}{{ $host := $item.service.host | default $item.fallback }}{{ if findRE "^https://[A-Za-z0-9.:-]+$" $host }}
+{{ $script = $script | append $host }}{{ $connect = $connect | append $host }}{{ end }}{{ end }}
+{{ end }}
+{{ if and $services.goatcounter.enable $services.goatcounter.code }}
+{{ $script = $script | append "https://gc.zgo.at" }}
+{{ $host := $services.goatcounter.host | default (printf "https://%s.goatcounter.com" (urlize $services.goatcounter.code)) }}
+{{ if findRE "^https://[A-Za-z0-9.:-]+$" $host }}{{ $connect = $connect | append $host }}{{ end }}
+{{ end }}
+{{ $comments := (partial "screen.html" .).blog.blog.post.comments }}
+{{ if eq $comments.provider "disqus" }}
+{{ $script = $script | append "https://*.disqus.com" "https://*.disquscdn.com" }}
+{{ $connect = $connect | append "https://*.disqus.com" "https://*.disquscdn.com" }}
+{{ $frame = $frame | append "https://*.disqus.com" }}
+{{ end }}
+{{ $policy := slice "default-src 'self'" "object-src 'none'" "base-uri 'self'" }}
+{{ $rules := dict "script-src" $script "connect-src" $connect "frame-src" $frame "img-src" (slice "'self'" "data:" "https:") "style-src" (slice "'self'" "'unsafe-inline'") "font-src" (slice "'self'" "data:") "media-src" (slice "'self'") }}
+{{ range $name, $sources := $rules }}{{ $sources = $sources | union (index $csp $name | default slice) }}{{ $policy = $policy | append (printf "%s %s" $name (delimit $sources " ")) }}{{ end }}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $policy "; " }}">
+{{ partial "script.html" (dict "page" . "name" "no_inframe.js" "source" "core/no-inframe.js") }}
+{{ end }}

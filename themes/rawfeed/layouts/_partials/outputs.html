@@ -1,0 +1,36 @@
+{{ $all := slice }}
+{{ $search := (partial "screen.html" .).blog.blog.search }}
+{{ $prefix := "" }}
+{{ if ne .Language.Name hugo.Sites.Default.Language.Name }}{{ $prefix = printf "%s/" .Language.Name }}{{ end }}
+{{ $posts := (where .Site.RegularPages "Params.rawfeed_layout" "blog/post").ByDate.Reverse }}
+{{ range $posts }}
+{{ $item := dict "title" .Title "url" .RelPermalink "tags" (.Params.tags | default slice) "date" (time.Format ":date_long" .Date) "excerpt" (truncate ($search.excerpt_length | default 200) (.Description | default .Plain)) }}
+{{ if $search.content }}{{ $item = merge $item (dict "content" (truncate ($search.content_length | default 1000) .Plain)) }}{{ end }}
+{{ $all = $all | append $item }}
+{{ end }}
+{{ (resources.FromString (printf "assets/json/%sblog_search.json" $prefix) (jsonify $all)).Publish }}
+{{ if eq .Language.Name hugo.Sites.Default.Language.Name }}
+  {{ $settings := .Site.Params.feeds }}
+  {{ $global := $posts }}
+  {{ range hugo.Sites }}{{ if ne .Language.Name $.Language.Name }}{{ $global = $global | union (where .RegularPages "Params.rawfeed_layout" "blog/post") }}{{ end }}{{ end }}
+  {{ partial "feed.html" (dict "page" . "posts" $global.ByDate.Reverse "path" (strings.TrimPrefix "/" $settings.path) "full" true) }}
+  {{ if $settings.json }}{{ partial "feed.html" (dict "page" . "posts" $global.ByDate.Reverse "path" "feed.json" "full" $settings.full_content) }}{{ end }}
+  {{ if and $settings.tags (not $settings.languages) }}
+    {{ $tags := slice }}{{ range $global }}{{ $tags = $tags | union (.Params.tags | default slice) }}{{ end }}
+    {{ range $tags }}{{ $path := printf "feed/tags/%s" (urlize .) }}{{ $tagged := where $global "Params.tags" "intersect" (slice .) }}
+      {{ partial "feed.html" (dict "page" $ "posts" $tagged "path" (printf "%s.xml" $path) "full" $settings.full_content) }}
+      {{ if $settings.json }}{{ partial "feed.html" (dict "page" $ "posts" $tagged "path" (printf "%s.json" $path) "full" $settings.full_content) }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if and .Site.Params.feeds.languages (gt (len hugo.Sites) 1) }}
+  {{ $settings := .Site.Params.feeds }}
+  {{ $path := printf "feed/%s" .Language.Name }}
+  {{ partial "feed.html" (dict "page" . "posts" $posts "path" (printf "%s.xml" $path) "full" $settings.full_content) }}
+  {{ if $settings.json }}{{ partial "feed.html" (dict "page" . "posts" $posts "path" (printf "%s.json" $path) "full" $settings.full_content) }}{{ end }}
+  {{ if $settings.tags }}{{ range .Site.Taxonomies.tags }}
+    {{ $tagPath := printf "%s/tags/%s" $path (urlize .Page.LinkTitle) }}
+    {{ partial "feed.html" (dict "page" $ "posts" .Pages "path" (printf "%s.xml" $tagPath) "full" $settings.full_content) }}
+    {{ if $settings.json }}{{ partial "feed.html" (dict "page" $ "posts" .Pages "path" (printf "%s.json" $tagPath) "full" $settings.full_content) }}{{ end }}
+  {{ end }}{{ end }}
+{{ end }}

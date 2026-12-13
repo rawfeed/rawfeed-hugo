@@ -1,0 +1,8 @@
+{{ $search := (partial "screen.html" .).blog.blog.search }}
+<div id="blog-search" class="blog-search" hidden>
+<div class="blog-search__wrap"><input id="blog-search__input" type="search" class="blog-search__input" placeholder="{{ $search.placeholder }}" aria-label="{{ $search.placeholder }}">
+<a id="blog-search__btn-clean" class="blog-search__btn-clean text-link" href="#blog-search__input">{{ $search.button_clean.text }}</a></div>
+<div role="status"><span id="blog-search__loading" hidden>{{ $search.loading }}</span><span id="blog-search__error" hidden>{{ $search.load_error }}</span></div>
+<button id="blog-search__retry" type="button" class="text-link" hidden>{{ $search.retry }}</button>
+<div id="blog-search__results-wrap" hidden><h2 class="blog-subtitle" aria-live="polite"></h2><p id="blog-search__no-results" hidden>{{ $search.no_results }}</p><ul id="blog-search__results" class="blog-list"></ul></div>
+</div>

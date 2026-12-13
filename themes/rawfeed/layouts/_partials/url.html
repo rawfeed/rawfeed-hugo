@@ -1,0 +1,3 @@
+{{ $url := . }}
+{{ if and (hasPrefix . "/") (not (hasPrefix . "//")) }}{{ $url = relURL (strings.TrimPrefix "/" .) }}{{ end }}
+{{ return $url }}

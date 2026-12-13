@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /LICENSE
+Disallow: /README.md
+Disallow: /CNAME
+Disallow: /404.html
+{{ if hasPrefix .Site.BaseURL "http" }}Sitemap: {{ "sitemap.xml" | absURL }}{{ end }}

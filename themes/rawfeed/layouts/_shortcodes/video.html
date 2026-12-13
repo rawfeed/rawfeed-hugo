@@ -1,0 +1,23 @@
+{{ $url := .Get "url" }}
+{{ $title := .Get "title" | default "Video" }}
+{{ $parsed := urls.Parse $url }}
+{{ $host := lower $parsed.Hostname }}
+{{ $embed := "" }}
+{{ if in (slice "youtu.be" "youtube.com" "www.youtube.com" "m.youtube.com" "www.youtube-nocookie.com") $host }}
+  {{ $id := "" }}
+  {{ if eq $host "youtu.be" }}{{ $id = path.Base $parsed.Path }}
+  {{ else if or (hasPrefix $parsed.Path "/embed/") (hasPrefix $parsed.Path "/shorts/") (hasPrefix $parsed.Path "/live/") }}{{ $id = path.Base $parsed.Path }}
+  {{ else }}{{ with index $parsed.Query "v" }}{{ $id = index . 0 }}{{ end }}{{ end }}
+  {{ if findRE "^[A-Za-z0-9_-]{11}$" $id }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/%s" $id }}
+  {{ else }}{{ with index $parsed.Query "list" }}{{ $embed = printf "https://www.youtube-nocookie.com/embed/videoseries?list=%s" (index . 0 | urlquery) }}{{ end }}{{ end }}
+  {{ with index $parsed.Query "t" }}{{ if and $embed (findRE "^[0-9]+s?$" (index . 0)) }}{{ $embed = printf "%s%sstart=%s" $embed (cond (in $embed "?") "&" "?") (strings.TrimSuffix "s" (index . 0)) }}{{ end }}{{ end }}
+{{ else if in (slice "vimeo.com" "www.vimeo.com" "player.vimeo.com") $host }}
+  {{ $id := path.Base $parsed.Path }}{{ if findRE "^[0-9]+$" $id }}{{ $embed = printf "https://player.vimeo.com/video/%s" $id }}{{ end }}
+{{ else if in (slice "dai.ly" "dailymotion.com" "www.dailymotion.com") $host }}
+  {{ $id := path.Base $parsed.Path }}{{ if findRE "^[a-zA-Z0-9]+$" $id }}{{ $embed = printf "https://www.dailymotion.com/embed/video/%s" $id }}{{ end }}
+{{ else if and (eq $parsed.Scheme "https") (in (index .Page.Site.Params.services.csp "frame-src") (printf "https://%s" $host)) }}
+  {{ $embed = $url }}
+{{ end }}
+{{ if $embed }}<div class="video-wrapper"><iframe src="{{ $embed }}" title="{{ $title }}" loading="lazy" allowfullscreen></iframe></div>
+{{ else if in (slice ".mp4" ".webm" ".ogg" ".mov" ".m4v") (lower (path.Ext $parsed.Path)) }}<video controls preload="metadata" src="{{ partial "url.html" $url }}" aria-label="{{ $title }}"></video>
+{{ else }}<a href="{{ partial "url.html" $url }}">{{ $title }}</a>{{ end }}

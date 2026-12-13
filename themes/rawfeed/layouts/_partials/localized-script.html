@@ -1,0 +1,6 @@
+{{ $page := .page }}
+{{ $prefix := "" }}
+{{ if ne $page.Language.Name hugo.Sites.Default.Language.Name }}{{ $prefix = printf "%s/" $page.Language.Name }}{{ end }}
+{{ $asset := resources.Get (printf "scripts/%s" .source) }}
+{{ $asset = $asset | resources.ExecuteAsTemplate (printf "assets/js/%s%s" $prefix .name) (dict "Screen" (partial "screen.html" $page) "SearchPath" (printf "assets/json/%sblog_search.json" $prefix | relURL) "Page" $page "Captcha" (partial "captcha.html" $page)) }}
+<script src="{{ $asset.RelPermalink }}" defer></script>

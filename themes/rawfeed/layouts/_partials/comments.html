@@ -1,0 +1,13 @@
+{{ $comments := (partial "screen.html" .).blog.blog.post.comments }}
+{{ if ne .Params.comments false }}
+{{ if and (eq $comments.provider "giscus") $comments.giscus.repo $comments.giscus.repo_id $comments.giscus.category_id }}
+{{ $giscus := $comments.giscus }}
+<section class="comments" id="giscus" data-theme-light="{{ $giscus.theme_light }}" data-theme-dark="{{ $giscus.theme_dark }}">
+<h2>{{ $comments.title }}</h2>
+<script src="https://giscus.app/client.js" data-repo="{{ $giscus.repo }}" data-repo-id="{{ $giscus.repo_id }}" data-category="{{ $giscus.repo_category }}" data-category-id="{{ $giscus.category_id }}" data-mapping="{{ $giscus.mapping }}" data-reactions-enabled="{{ $giscus.reactions_enabled }}" data-theme="{{ $giscus.theme }}" data-lang="{{ $giscus.lang }}" crossorigin="anonymous" async></script>
+</section>
+{{ else if and (eq $comments.provider "disqus") $comments.disqus.shortname }}
+<section class="comments"><h2>{{ $comments.title }}</h2><div id="disqus_thread"></div>
+{{ partial "localized-script.html" (dict "page" . "name" (printf "disqus-%s.js" .File.ContentBaseName) "source" "features/discus.js") }}</section>
+{{ end }}
+{{ end }}

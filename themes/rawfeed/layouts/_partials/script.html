@@ -1,0 +1,3 @@
+{{ $asset := resources.Get (printf "scripts/%s" .source) }}
+{{ $asset = resources.Copy (printf "assets/js/%s" .name) $asset }}
+<script src="{{ $asset.RelPermalink }}"{{ if .defer }} defer{{ end }}></script>

@@ -1,0 +1,19 @@
+{{ $screen := partial "screen.html" . }}
+{{ $terminal := $screen.home.home.terminal }}
+{{ $host := printf "%s@%s" $terminal.user $terminal.hostname }}
+{{ if $terminal.enable }}
+<section class="home home-terminal"><div class="section-label"><strong id="terminal-label">{{ $terminal.label }}</strong><span>{{ $host }}</span></div>
+<div id="terminal" class="terminal"><div class="terminal-header">
+<button type="button" class="terminal-header__title terminal-header__max" aria-pressed="false" data-maximize="{{ $terminal.maximize }}" data-restore="{{ $terminal.restore }}" title="{{ $terminal.maximize }}">{{ $host }}: ~</button>
+<button type="button" class="terminal-clear">[ {{ $terminal.clear }} ]</button></div>
+<div id="screen" class="terminal-screen" role="region" aria-labelledby="terminal-label" tabindex="0">
+<div class="terminal-history" role="log"></div><form class="inputline"><label class="prompt" for="terminal-command">[{{ $host }} ~]{{ $terminal.signal }}</label><span class="terminal-input-wrap"><input id="terminal-command" class="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="{{ $terminal.welcome }}" aria-label="{{ $terminal.input_label }}"></span></form></div>
+<div class="terminal-foot"><span>{{ $terminal.status }}</span><span>{{ $terminal.keys }}</span></div></div>
+<div class="command-menu"><span>{{ $terminal.shortcuts_label }}</span>{{ range slice "about" "socials" "date" "help" }}<button type="button" class="text-link" data-cmd="{{ . }}">{{ . }}</button>{{ end }}<span class="hint">{{ $terminal.shortcuts_hint }}</span></div>
+<template id="home-content">{{ .Content }}{{ $screen.socials.socials.description.terminal.about.description | markdownify }}</template>
+<template id="terminal-screen--socials">{{ range $screen.socials.socials.links }}<a class="socials-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a> <strong class="separator">{{ $.Site.Params.default.separator }}</strong> {{ end }}</template>
+</section>
+<noscript>
+{{ end }}
+<div class="home home-text"><div{{ if .Params.text_center }} class="text-center"{{ end }}>{{ .Content }}{{ $screen.socials.socials.description.text | markdownify }}</div></div>
+{{ if $terminal.enable }}</noscript>{{ end }}

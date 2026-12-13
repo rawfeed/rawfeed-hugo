@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ $blog := (partial "screen.html" .).blog.blog }}
+<div class="container posts_by_tag"><div class="row">
+<h1 class="posts_by_tag__title">[ {{ .Title }} <small>({{ len .Pages }})</small> ]</h1>
+<ul class="blog-list posts_by_tag__list"{{ if gt $blog.tags.per_page 0 }} data-per-page="{{ $blog.tags.per_page }}" data-newer="{{ $blog.pagination.newer_text }}" data-older="{{ $blog.pagination.older_text }}" data-counter-page="{{ index $blog.pagination.counter 0 }}" data-counter-of="{{ index $blog.pagination.counter 1 }}"{{ end }}>{{ range .Pages.ByDate.Reverse }}{{ partial "post-item.html" . }}{{ end }}</ul>
+</div></div>
+{{ end }}

@@ -1,0 +1,36 @@
+{{- $screen := partial "screen.html" . -}}
+{{- $layout := partial "layout.html" . -}}
+{{- $settings := .Site.Params.default -}}
+{{- $theme := .Site.Params.theme.default | default "auto" -}}
+{{- $blog := hasPrefix $layout "blog/" -}}
+<!doctype html>
+<html id="top" lang="{{ .Language.Locale | default .Language.Name }}" data-theme="{{ cond (eq $theme "dark") "dark" "light" }}" data-theme-default="{{ $theme }}">
+{{ partial "head.html" . }}
+<body data-layout="{{ $layout }}" data-terminal-enabled="{{ $screen.home.home.terminal.enable }}" data-copy-label="{{ $screen.blog.blog.copy_code }}"
+ {{ if .Params.toc.enable }}data-toc-title="{{ $screen.page.page.toc.title }}"{{ end }}
+ {{ if .Site.Params.heading_anchors }}data-heading-anchors="{{ $screen.blog.blog.anchor_label }}"{{ end }}
+ {{ if eq $layout "resume" }}class="resume-page"{{ end }}
+ style="{{ printf "--site-font:%s;--site-font-size:%s;letter-spacing:%s;user-select:%s" $settings.font.style $settings.font.size $settings.font.spacing $settings.user_select | safeCSS }}">
+<a class="skip-link" href="#main-content">{{ $screen.navbar.navbar.skip_link | default "Skip to content" }}</a>
+{{ if ne $layout "pub" }}{{ partial "navbar.html" . }}{{ end }}
+<div class="default wrap" style="--wrap-width:{{ $settings.width | default 920 }}px">
+<main class="content" id="main-content" tabindex="-1">
+{{ if $screen.maintenance.maintenance.enable }}
+<div class="maintenance">{{ $screen.maintenance.maintenance.title }}{{ $screen.maintenance.maintenance.message | markdownify }}</div>
+{{ else }}
+{{ if $blog }}
+<div class="weblog-navigation"><div class="list-header">
+{{ if eq $layout "blog/index" }}<h1>/weblog</h1>{{ else }}<div>/weblog</div>{{ end }}
+{{ with .Site.GetPage "/blog" }}{{ .Description | markdownify }}{{ end }}
+</div>{{ partial "subnav.html" . }}</div>
+<div id="weblog-content" data-view="{{ $layout }}" tabindex="-1">
+{{ if and (eq $layout "blog/index") $screen.blog.blog.search.enable }}{{ partial "search.html" . }}{{ end }}
+{{ end }}
+{{ block "main" . }}{{ end }}
+{{ if $blog }}</div>{{ end }}
+{{ end }}
+{{ if .IsHome }}{{ partial "social-icons.html" (dict "page" . "position" "home") }}{{ end }}
+</main></div>
+{{ partial "footer.html" . }}
+{{ partial "scripts.html" . }}
+</body></html>

@@ -1,0 +1,5 @@
+{{ $layout := .Params.rawfeed_layout | default "page" }}
+{{ if eq .Kind "taxonomy" }}{{ $layout = cond (eq .Data.Plural "tags") "blog/tags" "blog/archive" }}{{ end }}
+{{ if eq .Kind "term" }}{{ $layout = cond (eq .Data.Plural "tags") "blog/posts_by_tag" "blog/posts_by_category" }}{{ end }}
+{{ if and .IsHome .Site.Params.home_blog .Site.Params.blog_enabled }}{{ $layout = "blog/index" }}{{ end }}
+{{ return $layout }}

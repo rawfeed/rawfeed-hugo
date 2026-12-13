@@ -1,0 +1,22 @@
+name: Test RAWFeed Hugo
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install Hugo and Dart Sass
+        run: |
+          mkdir -p "$RUNNER_TEMP/rawfeed-bin"
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_extended_0.172.2_linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/rawfeed-bin" hugo
+          curl -fsSL https://github.com/sass/dart-sass/releases/download/1.109.0/dart-sass-1.109.0-linux-x64.tar.gz | tar -xz -C "$RUNNER_TEMP/rawfeed-bin"
+          printf '%s\n' "$RUNNER_TEMP/rawfeed-bin" "$RUNNER_TEMP/rawfeed-bin/dart-sass" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm test

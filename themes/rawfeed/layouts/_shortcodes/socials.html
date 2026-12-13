@@ -1,0 +1,4 @@
+{{ $class := index (dict "left" "start" "center" "center" "right" "end") (.Get "pos" | default "center") }}
+<div class="container socials"><div class="row"><div class="col-sm d-flex p-0 justify-content-{{ $class }}">
+{{ range (partial "screen.html" .Page).socials.socials.links }}<a class="socials-link" title="{{ .title }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a><strong class="separator">{{ $.Page.Site.Params.default.separator }}</strong>{{ end }}
+</div></div></div>

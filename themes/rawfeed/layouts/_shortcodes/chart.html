@@ -1,0 +1,5 @@
+<div class="chart-box"><canvas class="chart" id="chart-{{ .Get "label" | urlize }}-{{ .Ordinal }}"
+ data-label="{{ .Get "label" | default "Dataset" }}" data-type="{{ .Get "type" | default "line" }}"
+ data-labels="{{ .Get "labels" }}" data-data="{{ .Get "data" }}" data-color="{{ .Get "color" | default "#00bfff" }}"></canvas></div>
+<script src="{{ "assets/js/chart-loader.js" | relURL }}" data-src="{{ "assets/vendors/chartjs-4.6.3/chart.umd.js" | relURL }}" defer></script>
+{{ (resources.Get "scripts/features/chart-loader.js" | resources.Copy "assets/js/chart-loader.js").Publish }}

@@ -1,0 +1,10 @@
+{{ $footer := (partial "screen.html" .).footer.footer }}
+{{ if $footer.top_button.enable }}<a id="top-link" href="#top" class="top-link" aria-label="back to top">{{ $footer.top_button.icon | safeHTML }}</a>{{ end }}
+<footer class="footer"><div class="wrap"><div class="footer-wrapper">
+{{ partial "social-icons.html" (dict "page" . "position" "footer") }}
+<div class="footer-copyright">© {{ $footer.copyright.title | default .Site.Title }} {{ with $footer.copyright.since }}{{ . }}–{{ end }}{{ now.Year }}
+{{ with $footer.copyright.message }} · {{ . | safeHTML }}{{ end }}
+{{ with $footer.licenses }} · <a href="{{ relURL (strings.TrimPrefix "/" .page_url) }}">{{ .title }}</a>{{ end }}
+</div>
+<div class="footer-made-by">Using the <a href="https://rawfeed.github.io/rawfeed-jekyll">rawfeed</a> theme for <a href="https://gohugo.io">Hugo</a>.</div>
+</div>{{ with $footer.message }}<div class="footer-message">{{ . | markdownify }}</div>{{ end }}</div></footer>

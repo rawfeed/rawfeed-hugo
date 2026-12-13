@@ -1,0 +1,36 @@
+{{ $title := .Site.Title }}
+{{ if and (not .IsHome) .Title }}{{ $title = printf "%s · %s" .Title .Site.Title }}{{ end }}
+{{ $description := .Description | plainify }}
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "csp.html" . }}
+<title>{{ $title }}</title>
+{{ with $description }}<meta name="description" content="{{ . }}">{{ end }}
+<meta name="author" content="{{ .Params.author | default .Site.Params.author }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:locale" content="{{ replace (.Language.Locale | default .Language.Name) "-" "_" }}">
+<meta name="twitter:title" content="{{ $title }}">
+{{ with .Site.Params.services.google.site_verification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow">{{ end }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "headline" $title "description" $description "url" .Permalink }}
+{{ if eq .Params.rawfeed_layout "blog/post" }}{{ $schema = merge $schema (dict "@type" "BlogPosting" "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "author" (dict "@type" "Person" "name" (.Params.author | default .Site.Params.author))) }}{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:type" content="{{ cond (eq (partial "layout.html" .) "blog/post") "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:card" content="summary">
+{{ with $description }}<meta property="og:description" content="{{ . }}"><meta name="twitter:description" content="{{ . }}">{{ end }}
+{{ with .Params.image | default .Site.Params.seo.image }}{{ if reflect.IsMap . }}{{ $image := .path | default .src }}{{ with $image }}<meta property="og:image" content="{{ absURL (strings.TrimPrefix "/" .) }}">{{ end }}{{ else }}<meta property="og:image" content="{{ absURL (strings.TrimPrefix "/" .) }}">{{ end }}{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Name }}" href="{{ .Permalink }}">{{ end }}
+<link rel="alternate" type="application/atom+xml" href="{{ relURL (strings.TrimPrefix "/" .Site.Params.feeds.path) }}">
+<link rel="icon" href="{{ "assets/images/favicon.png" | relURL }}">
+<link rel="stylesheet" href="{{ "assets/vendors/bootstrap-5.2.3/css/bootstrap.min.css" | relURL }}">
+{{ $css := resources.Get "styles/entry.scss" | css.Sass (dict "outputStyle" "compressed") }}
+{{ $css = resources.FromString "assets/css/style.css" (printf "@layer vendor, theme;\n@layer theme {\n%s\n}" $css.Content) }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if fileExists "static/assets/css/custom.css" }}<link rel="stylesheet" href="{{ "assets/css/custom.css" | relURL }}">{{ end }}
+{{ partial "script.html" (dict "page" . "name" "theme_load.js" "source" "core/theme-load.js") }}
+{{ partial "analytics.html" . }}
+{{ partial "appearance.html" . }}
+</head>

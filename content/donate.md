@@ -1,0 +1,16 @@
+---
+author: null
+title: Donate
+order: 8
+emoji: ☕
+in_menu: true
+toc:
+  enable: false
+url: /donate/
+weight: 8
+rawfeed_layout: donate
+---
+
+> Note: This page create with command: `npm run rawfeed -- restore:donate`
+
+Every contribution helps me to continue my work.

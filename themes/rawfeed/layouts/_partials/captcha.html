@@ -1,0 +1,16 @@
+{{ $services := .Site.Params.services }}
+{{ $settings := $services.captcha }}
+{{ $provider := lower ($settings.provider | default "") }}
+{{ $siteKey := "" }}{{ $type := "" }}{{ $action := "contact" }}{{ $theme := "auto" }}
+{{ if eq $provider "fraud_defense" }}
+  {{ $siteKey = $settings.fraud_defense.site_key }}
+  {{ $type = cond (eq $settings.fraud_defense.type "checkbox") "checkbox" "score" }}
+  {{ $action = $settings.fraud_defense.action | default $action }}
+{{ else if eq $provider "turnstile" }}
+  {{ $siteKey = $settings.turnstile.site_key }}{{ $type = "widget" }}
+  {{ $action = $settings.turnstile.action | default $action }}{{ $theme = $settings.turnstile.theme | default $theme }}
+{{ else if $services.google.recaptcha.pubkey }}
+  {{ $siteKey = $services.google.recaptcha.pubkey }}{{ $type = "legacy" }}{{ $provider = "fraud_defense" }}
+{{ end }}
+{{ $endpoint := $services.google.apps_script.url }}
+{{ return (dict "enabled" (and $provider $siteKey $endpoint) "provider" $provider "siteKey" $siteKey "type" $type "action" $action "theme" $theme "endpoint" $endpoint) }}

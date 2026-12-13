@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ $tag := eq .Data.Plural "tags" }}
+{{ $class := cond $tag "tags" "archive" }}
+{{ $blog := (partial "screen.html" .).blog.blog }}
+{{ $title := cond $tag $blog.tags.title $blog.archive.categories_title }}
+<div class="container {{ $class }}">
+{{ with .Description }}<div class="row"><div class="{{ $class }}__description"><span>» </span>{{ . }}</div></div>{{ end }}
+<div class="row"><h1 class="{{ $class }}__title">[ {{ $title }} ]</h1>
+<ul class="term-index term-index--{{ cond $tag "chips" "tree" }}" aria-label="{{ $title }}">
+{{ range .Data.Terms.Alphabetical }}
+<li class="term-index__item"><a class="term-index__link" href="{{ .Page.RelPermalink }}">
+{{ if $tag }}<span class="term-index__hash" aria-hidden="true">#</span>{{ end }}<span class="term-index__name">{{ .Page.LinkTitle }}{{ if not $tag }}<span aria-hidden="true">/</span>{{ end }}</span>
+{{ if not $tag }}<span class="term-index__leader" aria-hidden="true"></span>{{ end }}<small>{{ .Count }}</small></a></li>
+{{ end }}</ul></div></div>
+{{ end }}

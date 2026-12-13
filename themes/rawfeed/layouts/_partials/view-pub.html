@@ -1,0 +1,6 @@
+{{ $dir := .Params.directory | default "pub" }}
+<div class="pub"><h1 class="pub-path">Index of /{{ $dir }}/</h1><hr>
+{{ if ne $dir "pub" }}<div class="row pub-line"><div class="col-sm"><a href="../">..</a></div></div>{{ end }}
+{{ range os.ReadDir (printf "static/%s" $dir) }}{{ if not (findRE "^[._]" .Name) }}
+<div class="row pub-line"><div class="col-sm"><a href="{{ .Name }}{{ if .IsDir }}/{{ end }}">{{ .Name }}{{ if .IsDir }}/{{ end }}</a></div><div class="col-sm">{{ if not .IsDir }}<span class="date">{{ .ModTime.Format "2006-01-02 15:04" }}</span>{{ end }}</div><div class="col-sm">{{ if not .IsDir }}<span class="size">{{ div (float .Size) 1024.0 | lang.FormatNumber 2 }} KB</span>{{ end }}</div></div>
+{{ end }}{{ end }}<hr></div>
