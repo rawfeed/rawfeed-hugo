@@ -50,6 +50,10 @@ Commands translate blog posts, pages, pixels, and interface data. They use confi
 | `ai status` | Installed AI agent and login status |
 | `ai -a <claude|codex|opencode> -lm` | Lists available models for the selected agent |
 
+The translation command reads `scripts/templates/SKILL.md` from the project. For interactive use, `npm run rawfeed -- translate --install-skill` copies it to `.claude/skills/rawfeed-translate/SKILL.md` and `.agents/skills/rawfeed-translate/SKILL.md` in the site directory.
+
+Translation instructions include page and post front matter `tags` and `categories`. Translated values containing spaces use YAML double quotes.
+
 Translation options: `-l, --lang <code>` selects one secondary language; `-a, --agent <agent>` selects Claude Code, Codex, or OpenCode; `-m, --model <model>` selects a model; `-e, --effort <low|medium|high>` sets reasoning effort (default `medium`; not used by OpenCode); `-i, --ignore <patterns>` skips comma-separated source paths; `-u, --update` redoes translations whose source changed; `-n, --dry-run` reports work without changing files; `-y, --yes` skips confirmation. `translate` also accepts `--only posts,pages,pixels,data` and `--install-skill` to install the translation skill for supported agents. Each specialized command selects its own kind. Use `--help` for exact options.
 
 Install the chosen agent CLI and authenticate it before translation. Without an explicit agent, the CLI asks you to select one. Existing translations are tracked against their source; hand-translated files are retained unless update is requested. Content translations use language-suffixed Markdown; translated screen YAML is written to `data/locales/<code>/`.
