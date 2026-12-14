@@ -14,7 +14,7 @@ const project = 'rawfeed-hugo';
 const repository = 'https://api.github.com/repos/rawfeed/' + project;
 const tagArchive = tag => 'https://codeload.github.com/rawfeed/' + project + '/tar.gz/refs/tags/' + tag;
 const versionPattern = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
-const managed = /^(?:package(?:-lock)?\.json$|(?:scripts|docs|tests)\/|themes\/rawfeed\/)/;
+const managed = /^(?:package(?:-lock)?\.json$|scripts\/|themes\/rawfeed\/)/;
 
 async function stat(file) {
   return fs.lstat(file).catch(error => {
