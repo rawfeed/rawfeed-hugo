@@ -6,5 +6,5 @@
 {{ with $footer.copyright.message }} · {{ . | safeHTML }}{{ end }}
 {{ with $footer.licenses }} · <a href="{{ relURL (strings.TrimPrefix "/" .page_url) }}">{{ .title }}</a>{{ end }}
 </div>
-<div class="footer-made-by">Using the <a href="https://rawfeed.github.io/rawfeed-jekyll">rawfeed</a> theme for <a href="https://gohugo.io">Hugo</a>.</div>
+<div class="footer-made-by">Using the <a href="https://rawfeed.github.io/">RAWFeed</a> theme for <a href="https://gohugo.io">Hugo</a>.</div>
 </div>{{ with $footer.message }}<div class="footer-message">{{ . | markdownify }}</div>{{ end }}</div></footer>
