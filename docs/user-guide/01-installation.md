@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Git, `curl`, and Hugo Extended 0.172.0 or newer
+- `curl`, `tar`, and Hugo Extended 0.172.0 or newer
 - Node.js 22.23.4 or newer and npm
 - Standalone Dart Sass 1.109.0 available as `sass` on `PATH` (not an npm dependency)
 - `zip` for the backup command
@@ -34,6 +34,12 @@ npm run serve
 ```
 
 The development server listens on port 4321 and includes drafts. To work on RAWFeed Hugo itself, clone the [development repository](https://github.com/rawfeed/rawfeed-hugo) and follow [Developer setup](../developer-guide/01-development.md). To change the server port, pass Hugo's `--port` option to `npm run serve`.
+
+The installer downloads a GitHub tag archive with `curl` and extracts it with `tar`. By default, it uses `jq` to select the highest numeric stable `x.y.z` tag. To pin a version and skip that lookup, pass `-v 1.0.1` or `-v v1.0.1`. The installer downloads the canonical `v1.0.1` tag. For example:
+
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)" -- -v 1.0.1
+```
 
 ## Build and preview
 
