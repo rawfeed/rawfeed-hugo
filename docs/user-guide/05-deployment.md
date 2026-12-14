@@ -25,3 +25,7 @@ The generator sets HSTS, COOP, CSP `frame-ancestors`, content type, referrer, an
 ## Incomplete deployment checks
 
 The `doctor` command checks common configuration and output failures, but it does not validate every host's settings, network integrations, or all external links. Verify the deployed pages, canonical URLs, feeds, forms, embeds, and browser console on the target host. No CI deployment workflow is documented as part of the implemented Hugo tooling.
+
+## Static files
+
+Place files and folders that should be copied unchanged into the site's root in `static/`. Hugo copies them into the generated `public/` output, preserving subdirectories. For example, `static/CNAME` becomes `public/CNAME`. The generated `public/` directory is build output; keep source files in `static/`.
