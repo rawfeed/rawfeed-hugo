@@ -120,7 +120,7 @@ export async function doctor(root = ".", options = {}) {
   const add = (level, area, message) => findings.push({ level, area, message });
   for (const folder of ["_sass", "_includes"])
     if (fs.existsSync(path.join(root, folder)))
-      add("warn", "site", `${folder}/ moved to src/${folder === "_sass" ? "styles" : "includes"}/: move it and set sass.sass_dir in config/_default/params.yaml`);
+      add("warn", "site", `${folder}/ is a legacy directory: use Hugo theme assets, partials and shortcodes`);
   if (fs.existsSync(path.join(root, "_config.yml")))
     add("warn", "site", "_config.yml is no longer read: move your settings to config/_default/");
   if (!fs.existsSync(path.join(root, CONFIG)))

@@ -21,6 +21,7 @@ export function loadConfig(root = ".") {
   return {
     siteConfig: { url: address.origin === "https://rawfeed.invalid" ? "" : address.origin,
       base: address.pathname.replace(/\/$/, ""), feeds: params.feeds },
+    publishDir: config.publishDir || "public",
     language: { default: config.defaultContentLanguage },
     services: params.services,
   };

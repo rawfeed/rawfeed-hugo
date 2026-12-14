@@ -1,9 +1,15 @@
 {{ $posts := (where .Site.RegularPages "Params.rawfeed_layout" "blog/post").ByDate.Reverse }}
+{{ $byCategory := eq .Params.archive_by "category" }}
 {{ $years := $posts.GroupByDate "2006" }}
 {{ $archive := (partial "screen.html" .).blog.blog.archive }}
 <div class="container archive">
 {{ with .Description }}<div class="row"><div class="archive__description"><span>» </span>{{ . }}</div></div>{{ end }}
-<div class="row"><h1 class="archive__title">[ {{ $archive.title }} ]</h1>
-{{ if not $years }}<p>{{ $archive.empty }}</p>{{ end }}
-<ul class="term-index" aria-label="{{ $archive.title }}">{{ range $years }}<li class="term-index__item"><a class="term-index__link" href="#year-{{ .Key }}">{{ .Key }}</a> <small>({{ len .Pages }})</small></li>{{ end }}</ul>
-<div class="archive__tree">{{ range $years }}<section class="archive__year"><h2 class="archive__group" id="year-{{ .Key }}">{{ .Key }} <small>({{ len .Pages }})</small></h2><ul class="blog-list archive__list">{{ range .Pages }}{{ partial "post-item.html" . }}{{ end }}</ul></section>{{ end }}</div></div></div>
+<div class="row"><h1 class="archive__title">[ {{ cond $byCategory $archive.categories_title $archive.title }} ]</h1>
+{{ if or (and $byCategory (not .Site.Taxonomies.categories)) (and (not $byCategory) (not $years)) }}<p>{{ $archive.empty }}</p>{{ end }}
+{{ if $byCategory }}
+<ul class="term-index term-index--tree" aria-label="{{ $archive.categories_title }}">
+{{ range .Site.Taxonomies.categories.Alphabetical }}<li class="term-index__item"><a class="term-index__link" href="{{ .Page.RelPermalink }}"><span class="term-index__name">{{ .Page.LinkTitle }}<span aria-hidden="true">/</span></span><span class="term-index__leader" aria-hidden="true"></span><small>{{ .Count }}</small></a></li>{{ end }}
+</ul>
+{{ else }}
+<ul class="term-index" aria-label="{{ cond $byCategory $archive.categories_title $archive.title }}">{{ range $years }}<li class="term-index__item"><a class="term-index__link" href="#year-{{ .Key }}">{{ .Key }}</a> <small>({{ len .Pages }})</small></li>{{ end }}</ul>
+<div class="archive__tree">{{ range $years }}<section class="archive__year"><h2 class="archive__group" id="year-{{ .Key }}">{{ .Key }} <small>({{ len .Pages }})</small></h2><ul class="blog-list archive__list">{{ range .Pages }}{{ partial "post-item.html" . }}{{ end }}</ul></section>{{ end }}</div>{{ end }}</div></div>

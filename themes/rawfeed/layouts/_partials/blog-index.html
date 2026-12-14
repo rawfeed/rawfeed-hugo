@@ -18,9 +18,9 @@
 {{ end }}
 <div id="blog" class="blog"><div id="posts"><h2 class="blog-subtitle">[ {{ $blog.subtitle }}: {{ $count }} ]</h2>
 {{ if $posts }}<ul class="blog-list">{{ range $posts }}{{ partial "post-item.html" . }}{{ end }}</ul>{{ end }}
-{{ with $pager }}<nav class="paginator">
-{{ with .Prev }}<a href="{{ .URL }}">{{ $blog.pagination.newer_text }}</a>{{ end }}
-{{ index $blog.pagination.counter 0 }} {{ .PageNumber }} {{ index $blog.pagination.counter 1 }} {{ .TotalPages }}
-{{ with .Next }}<a href="{{ .URL }}">{{ $blog.pagination.older_text }}</a>{{ end }}
-</nav>{{ end }}
+{{ with $pager }}<nav aria-label="Pagination"><ul class="pagination justify-content-center blog-pagination">
+{{ with .Prev }}<li class="page-item"><a class="page-link blog-pagination__newer" href="{{ .URL }}">← {{ $blog.pagination.newer_text }}</a></li>{{ end }}
+<li class="page-item"><span class="page-link blog-pagination__counter">[ {{ index $blog.pagination.counter 0 }} {{ .PageNumber }} {{ index $blog.pagination.counter 1 }} {{ .TotalPages }} ]</span></li>
+{{ with .Next }}<li class="page-item"><a class="page-link blog-pagination__older" href="{{ .URL }}">{{ $blog.pagination.older_text }} →</a></li>{{ end }}
+</ul></nav>{{ end }}
 </div></div>

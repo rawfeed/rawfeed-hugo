@@ -3,12 +3,19 @@
 {{ if eq $layout "blog/post" }}{{ partial "post.html" . }}
 {{ else if eq $layout "blog/archive" }}{{ partial "archive.html" . }}
 {{ else if eq $layout "pixels/post" }}
-<article class="pixel"><div class="row"><header class="pixel-header"><h1 class="pixel-title p-name">» {{ .Title }}</h1>
-<div class="row pixel-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time></div>
-{{ with .Params.image }}<div class="pixel-image"><figure style="--pixel-image-width:{{ .width }}"><img src="{{ relURL (strings.TrimPrefix "/" .path) }}" alt="{{ $.Title }}" decoding="async" fetchpriority="high">{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></div>{{ end }}
+<article class="pixel{{ if .Site.Params.default.background_focus }} background_focus{{ end }}{{ if .Site.Params.default.rounding }} rounding{{ end }}"><div class="row"><header class="pixel-header"><h1 class="pixel-title p-name">» {{ .Title }}</h1>
+<div class="row pixel-meta"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "page" $ "value" .Date) }}</time></div>
+{{ with .Params.image }}{{ if .path }}<div class="pixel-image"><figure style="--pixel-image-width:{{ .width }}"><img src="{{ relURL (strings.TrimPrefix "/" .path) }}" alt="{{ $.Title }}" decoding="async" fetchpriority="high">{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure></div>{{ end }}{{ end }}
 </header><div class="e-content pixel-content markdown-content">{{ .Content }}</div></div></article>
+{{ else if eq $layout "licenses" }}
+<div class="licenses{{ if .Site.Params.default.background_focus }} background_focus{{ end }}{{ if .Site.Params.default.rounding }} rounding{{ end }}"><h1 class="licenses-title">{{ .Title }}</h1><div class="licenses-content markdown-content">{{ .Content }}</div></div>
 {{ else if templates.Exists (printf "_partials/view-%s.html" $layout) }}{{ partial (printf "view-%s.html" $layout) . }}
 {{ else }}
-<article class="{{ $layout }} page"><h1 class="page-title">» {{ .Title }}</h1><div class="page-content markdown-content">{{ .Content }}</div></article>
+{{ $screen := partial "screen.html" . }}
+<div id="page" class="page{{ if .Site.Params.default.background_focus }} background_focus{{ end }}{{ if .Site.Params.default.rounding }} rounding{{ end }}">
+{{ if not .Date.IsZero }}{{ with .Date }}<div class="row"><header><div class="post-meta page-meta"><div class="post-meta__item"><span class="post-meta__label">{{ $screen.blog.blog.post.date_label | default "Published on" }}</span><time class="post-meta__value dt-published" datetime="{{ (time.AsTime .).UTC.Format "2006-01-02T15:04:05Z" }}">{{ partial "date.html" (dict "page" $ "value" .) }}</time></div></div></header></div>{{ end }}{{ end }}
+<div class="row"><div class="page-content markdown-content">{{ .Content }}</div></div>
+{{ with .Params.update_date }}<div class="row page-modified"><footer class="post-footer"><div class="post-meta"><div class="post-meta__item"><span class="post-meta__label">{{ $screen.page.page.updated_on | default "Page updated on" }}</span><time class="post-meta__value dt-modified" datetime="{{ (time.AsTime .).UTC.Format "2006-01-02T15:04:05Z" }}">{{ partial "date.html" (dict "page" $ "value" .) }}</time></div></div></footer></div>{{ end }}
+</div>
 {{ end }}
 {{ end }}

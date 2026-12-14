@@ -7,15 +7,19 @@ import {loadConfig} from "./lib/project.mjs";
 const {values} = parseArgs({options: {
   host: {type: "string", default: "127.0.0.1"},
   port: {type: "string", short: "p", default: "4321"},
-  destination: {type: "string", short: "d", default: "public"},
+  destination: {type: "string", short: "d"},
+  baseURL: {type: "string", short: "b"},
   help: {type: "boolean", short: "h"},
 }});
 if (values.help) {
-  console.log("preview [--host 127.0.0.1] [--port 4321] [--destination public]");
+  console.log("preview [--host 127.0.0.1] [--port 4321] [--destination public] [--baseURL URL]");
   process.exit(0);
 }
-const root = realpathSync(values.destination);
-const base = loadConfig().siteConfig.base;
+const config = loadConfig();
+const root = realpathSync(values.destination || config.publishDir);
+const base = values.baseURL
+  ? new URL(values.baseURL, "https://rawfeed.invalid").pathname.replace(/\/$/, "")
+  : config.siteConfig.base;
 const media = {".html":"text/html", ".css":"text/css", ".js":"text/javascript", ".txt":"text/plain",
   ".json":"application/json", ".xml":"application/xml", ".svg":"image/svg+xml", ".png":"image/png",
   ".jpg":"image/jpeg", ".avif":"image/avif", ".webp":"image/webp", ".woff2":"font/woff2"};

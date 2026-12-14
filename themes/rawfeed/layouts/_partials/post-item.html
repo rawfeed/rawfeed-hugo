@@ -1,5 +1,5 @@
 {{ $blog := (partial "screen.html" .).blog.blog }}
-<li class="blog-list__item"><time class="blog-list__meta" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_long" .Date }}</time>
+<li class="blog-list__item"><time class="blog-list__meta" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "date.html" (dict "page" $ "value" .Date) }}</time>
 <div><a class="blog-list__link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <span class="draft-badge">[ {{ $blog.draft_badge }} ]</span>{{ end }}
 {{ if $blog.list.description }}{{ with .Description }}<p class="blog-list__description">{{ . }}</p>{{ end }}{{ end }}
 {{ if $blog.list.tags }}{{ with .GetTerms "tags" }}<ul class="blog-list__tags" aria-label="{{ $blog.post.tags_label }}">{{ range $i,$term := .ByLinkTitle }}<li><a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>{{ if lt (add $i 1) (len $.Params.tags) }}<strong class="separator" aria-hidden="true">{{ $.Site.Params.default.separator }}</strong>{{ end }}</li>{{ end }}</ul>{{ end }}{{ end }}

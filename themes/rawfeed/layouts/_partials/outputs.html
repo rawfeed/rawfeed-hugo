@@ -3,12 +3,13 @@
 {{ $prefix := "" }}
 {{ if ne .Language.Name hugo.Sites.Default.Language.Name }}{{ $prefix = printf "%s/" .Language.Name }}{{ end }}
 {{ $posts := (where .Site.RegularPages "Params.rawfeed_layout" "blog/post").ByDate.Reverse }}
+{{ if and .Site.Params.blog_enabled $search.enable }}
 {{ range $posts }}
 {{ $item := dict "title" .Title "url" .RelPermalink "tags" (.Params.tags | default slice) "date" (time.Format ":date_long" .Date) "excerpt" (truncate ($search.excerpt_length | default 200) (.Description | default .Plain)) }}
 {{ if $search.content }}{{ $item = merge $item (dict "content" (truncate ($search.content_length | default 1000) .Plain)) }}{{ end }}
 {{ $all = $all | append $item }}
 {{ end }}
-{{ (resources.FromString (printf "assets/json/%sblog_search.json" $prefix) (jsonify $all)).Publish }}
+{{ (resources.FromString (printf "assets/json/%sblog_search.json" $prefix) (jsonify $all)).Publish }}{{ end }}
 {{ if eq .Language.Name hugo.Sites.Default.Language.Name }}
   {{ $settings := .Site.Params.feeds }}
   {{ $global := $posts }}

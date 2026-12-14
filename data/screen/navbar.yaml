@@ -1,6 +1,6 @@
 navbar:
   title: hey, i'm rawfeed-hugo!
-  description: A static site built with Astro
+  description: A static site built with Hugo
   width: 920
   skip_link: Skip to content
   theme_toggle: Toggle light/dark theme
@@ -9,7 +9,8 @@ navbar:
   language:
     label: Language
   avatar:
-    mark: "{~}"
+    mark: ""
+    shape: hexagon
     open: true
     flip: true
     label: Open the avatar picture

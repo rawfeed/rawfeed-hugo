@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { CLI, Fail, fail, info, ok, warn } from "./ui.mjs";
+import { loadConfig } from "./project.mjs";
 import { minify } from "../commands/minify.mjs";
 
 export function run(program, argv) {
@@ -36,8 +37,12 @@ export async function site(command, args) {
   }
   const destination = flag(options, "--destination") || flag(options, "-d");
   hugo(["build", ...(!destination ? ["--cleanDestinationDir"] : []), ...options]);
-  if (!options.some((arg) => ["--help", "-h"].includes(arg)))
-    await minify(destination || "public");
+  if (!options.some((arg) => ["--help", "-h"].includes(arg))) {
+    const config = loadConfig();
+    const baseURL = flag(options, "--baseURL") || flag(options, "-b");
+    const base = baseURL ? new URL(baseURL, "https://rawfeed.invalid").pathname : config.siteConfig.base;
+    await minify(destination || config.publishDir, base);
+  }
 }
 
 export function stopServers() {

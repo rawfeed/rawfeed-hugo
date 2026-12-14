@@ -3,6 +3,6 @@
 <div class="container error"><div class="row"><div class="col-sm text-center">
 {{ with $error.image }}<img class="error-image" src="{{ partial "url.html" . }}" decoding="async" alt="Error 404">{{ end }}
 <h1 class="error-title">{{ $error.title | default "404" }}</h1>
-<div class="error-description">{{ $error.message | markdownify }}</div>
+<h2 class="error-description">{{ $error.message | plainify }}</h2>
 </div></div></div>
 {{ end }}

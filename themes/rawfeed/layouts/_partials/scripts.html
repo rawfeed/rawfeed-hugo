@@ -13,7 +13,7 @@
 {{ if and (eq $layout "home") $screen.home.home.terminal.enable }}{{ partial "localized-script.html" (dict "page" . "name" "home.js" "source" "pages/home.js") }}{{ end }}
 {{ if eq $layout "donate" }}{{ partial "localized-script.html" (dict "page" . "name" "donate.js" "source" "pages/donate.js") }}{{ end }}
 {{ if eq $layout "resume" }}{{ partial "script.html" (dict "page" . "name" "resume.js" "source" "pages/resume.js" "defer" true) }}{{ end }}
-{{ if or (in .Content "details-start") (eq $layout "contact") }}{{ partial "script.html" (dict "page" . "name" "details.js" "source" "features/details.js" "defer" true) }}{{ end }}
+{{ if in .Content "details-start" }}{{ partial "script.html" (dict "page" . "name" "details.js" "source" "features/details.js" "defer" true) }}{{ end }}
 {{ if or (in .Content "tabs-start") (eq $layout "contact") }}{{ partial "script.html" (dict "page" . "name" "tabs.js" "source" "features/tabs.js" "defer" true) }}{{ end }}
 {{ if in .Content "chart-box" }}{{ partial "script.html" (dict "page" . "name" "charts.js" "source" "features/charts.js" "defer" true) }}{{ end }}
 {{ if .Params.toc.enable }}{{ partial "script.html" (dict "page" . "name" "toc.js" "source" "features/toc.js" "defer" true) }}{{ end }}

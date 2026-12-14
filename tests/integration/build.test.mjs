@@ -29,3 +29,18 @@ test("renders Markdown features and builds a search index by language", () => {
   assert.ok(fs.existsSync("public/assets/images/avatars/dark.avif"));
   assert.match(read("assets/css/style.css"), /@layer theme/);
 });
+
+test("renders the archive, categories, avatar, and page dates with shared theme markup", () => {
+  const blog = load(read("blog/index.html"));
+  assert.equal(blog('.subnav a[href="/blog/archive/"]').length, 1);
+  assert.equal(blog("#avatar-hexagon-clip").length, 1);
+  assert.ok(blog(".avatar-front .avatar-hexagon").length);
+  const categories = load(read("blog/categories/index.html"));
+  assert.equal(categories(".archive__title").text().trim(), "[ categories ]");
+  assert.equal(categories('.term-index a[href="/blog/categories/codeblocks/"]').length, 1);
+  const page = load(read("any-page/index.html"));
+  assert.equal(page(".page-meta .dt-published").attr("datetime"), "2025-10-13T13:24:43Z");
+  assert.equal(page(".page-modified .dt-modified").attr("datetime"), "2025-10-14T11:17:11Z");
+  assert.ok(page(".markdown-content .tabs-start").length);
+  assert.equal(page('script[src$="/search.js"]').length, 0);
+});

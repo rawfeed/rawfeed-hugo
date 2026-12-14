@@ -1,12 +1,15 @@
 {{ $nav := (partial "screen.html" .).navbar.navbar }}
 {{ $layout := partial "layout.html" . }}
 {{ $avatar := $nav.avatar }}
+{{ $hex := eq $avatar.shape "hexagon" }}
+{{ $imageClass := cond $hex "avatar-img avatar-hexagon" (cond .Site.Params.default.rounding "avatar-img rounding" "avatar-img") }}
+{{ if $hex }}<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="avatar-hexagon-clip" clipPathUnits="objectBoundingBox"><path d="M .43 .017 Q .5 -.017 .57 .017 L .936 .21 Q 1 .245 1 .307 V .693 Q 1 .755 .936 .79 L .57 .983 Q .5 1.017 .43 .983 L .064 .79 Q 0 .755 0 .693 V .307 Q 0 .245 .064 .21 Z"/></clipPath></defs></svg>{{ end }}
 {{ $location := "~" }}
 {{ if not .IsHome }}{{ $location = printf "~/%s" (strings.TrimPrefix .Site.Home.RelPermalink .RelPermalink) }}{{ end }}
 {{ if eq $layout "blog/index" }}{{ $location = "~/weblog" }}{{ end }}
 <div class="modal fade" id="avatarModal" tabindex="-1" aria-label="{{ $avatar.modal_label | default "Avatar" }}" aria-hidden="true">
 <div class="modal-dialog modal-dialog-centered"><div class="modal-content bg-transparent border-0 shadow-none"><div class="modal-body d-flex justify-content-center">
-<img id="modalAvatar" class="avatar-img" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+<img id="modalAvatar" class="{{ $imageClass }}" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
 </div></div></div></div>
 <header class="navigation wrap" style="--wrap-width:{{ $nav.width | default 920 }}px">
 <div class="topline"><span>[ <a href="{{ .Site.Home.RelPermalink }}">{{ $nav.menu.home.title | default "/home" }}</a> ] {{ $location }}</span>
@@ -19,19 +22,19 @@
 </div></div>
 <div class="masthead">
 {{ if and $avatar.image.front.light $avatar.image.front.dark $avatar.image.back }}
-<div class="avatar-wrapper site-mark{{ if $avatar.mark }} site-mark--text{{ end }}">
+<div class="avatar-wrapper site-mark{{ if $hex }} site-mark--hexagon{{ end }}{{ if $avatar.mark }} site-mark--text{{ end }}">
 {{ range slice "light" "dark" }}
 <div class="avatar-flipper {{ . }}-theme{{ if $avatar.open }} avatar-flipper__open-true{{ end }}{{ if $avatar.flip }} can-flip{{ end }}"{{ if $avatar.open }} role="button" tabindex="0" aria-haspopup="dialog" aria-label="{{ $avatar.label | default "Open avatar" }}"{{ end }}>
 <div class="avatar-card"><div class="avatar-front">{{ with $avatar.mark }}<span class="avatar-mark" aria-hidden="true">{{ . }}</span>{{ end }}
-<img id="avatarImg{{ title . }}" class="avatar-img" decoding="async" src="{{ partial "url.html" (index $avatar.image.front .) }}" alt="{{ $.Site.Title }}"></div>
-<div class="avatar-back"><img class="avatar-img" src="{{ partial "url.html" $avatar.image.back }}" loading="lazy" decoding="async" alt=""></div></div></div>
+<img id="avatarImg{{ title . }}" class="{{ $imageClass }}" decoding="async" src="{{ partial "url.html" (index $avatar.image.front .) }}" alt="{{ $.Site.Title }}"></div>
+<div class="avatar-back"><img class="{{ $imageClass }}" src="{{ partial "url.html" $avatar.image.back }}" loading="lazy" decoding="async" alt=""></div></div></div>
 {{ end }}</div>{{ else }}<span class="site-mark" aria-hidden="true">{{ $avatar.mark | default "{~}" }}</span>{{ end }}
 <div>{{ if and .IsHome (ne $layout "blog/index") }}<h1 class="title">{{ $nav.title | default .Site.Title }}</h1>{{ else }}<div class="title">{{ $nav.title | default .Site.Title }}</div>{{ end }}
 <p class="description">{{ $nav.description | replaceRE "Astro" "Hugo" | default "A static site built with Hugo" }}</p></div>
 {{ partial "social-icons.html" (dict "page" . "position" "navbar") }}
 </div>
 <nav class="menu" aria-label="{{ $nav.menu.label | default "Main menu" }}"><span class="menu-prefix">{{ $nav.menu.title | default "menu" }} »</span>
-{{ if .Site.Params.blog_enabled }}{{ with .Site.GetPage "/blog" }}<span class="menu-wrap-link"><a href="{{ if $.Site.Params.home_blog }}{{ $.Site.Home.RelPermalink }}{{ else }}{{ .RelPermalink }}{{ end }}"{{ if hasPrefix $layout "blog/" }} class="menu-active"{{ end }}>weblog</a></span>{{ end }}{{ end }}
+{{ if .Site.Params.blog_enabled }}{{ with .Site.GetPage "/blog" }}<span class="menu-wrap-link"><a href="{{ if $.Site.Params.home_blog }}{{ $.Site.Home.RelPermalink }}{{ else }}{{ .RelPermalink }}{{ end }}"{{ if hasPrefix $layout "blog/" }} class="menu-active"{{ end }}>{{ $nav.menu.blog.title | default "weblog" }}</a></span>{{ end }}{{ end }}
 {{ if .Site.Params.pixels_enabled }}{{ with .Site.GetPage "/pixels" }}<span class="menu-wrap-link"><a href="{{ .RelPermalink }}"{{ if hasPrefix $layout "pixels/" }} class="menu-active"{{ end }}>{{ $nav.menu.pixels.title | default "pixels" }}</a></span>{{ end }}{{ end }}
 {{ range where .Site.RegularPages.ByWeight "Params.in_menu" true }}{{ if not (hasPrefix .Params.rawfeed_layout "blog/") }}
 <span class="menu-wrap-link"><a href="{{ .RelPermalink }}"{{ if eq . $ }} class="menu-active" aria-current="page"{{ end }}>{{ lower .LinkTitle }}</a></span>

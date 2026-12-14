@@ -1,10 +1,17 @@
 {{ $settings := .page.Site.Params.feeds }}
-{{ $posts := first (int ($settings.limit | default 20)) .posts }}
+{{ $posts := first (int (math.Min 1000 (math.Max 1 ($settings.limit | default 20)))) .posts }}
 {{ $url := absURL .path }}
 {{ $author := .page.Site.Params.author }}
 {{ if hasSuffix .path ".json" }}
   {{ $items := slice }}
-  {{ range $posts }}{{ $items = $items | append (dict "id" .Permalink "url" .Permalink "title" .Title "content_html" (string (cond $.full .Content .Summary)) "date_published" (.Date.Format "2006-01-02T15:04:05Z07:00") "tags" (.Params.tags | default slice)) }}{{ end }}
+  {{ range $posts }}
+    {{ $summary := .Description | default .Summary | plainify }}
+    {{ $item := dict "id" .Permalink "url" .Permalink "title" .Title "summary" $summary "date_published" (.Date.Format "2006-01-02T15:04:05Z07:00") "tags" (.Params.tags | default slice) }}
+    {{ if $.full }}{{ $item = merge $item (dict "content_html" (string .Content)) }}
+    {{ else }}{{ $item = merge $item (dict "content_text" $summary) }}{{ end }}
+    {{ with .Params.update_date }}{{ $item = merge $item (dict "date_modified" ((time.AsTime .).Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+    {{ $items = $items | append $item }}
+  {{ end }}
   {{ (resources.FromString .path (jsonify (dict "version" "https://jsonfeed.org/version/1.1" "title" .page.Site.Title "home_page_url" .page.Site.Home.Permalink "feed_url" $url "items" $items))).Publish }}
 {{ else }}
   {{ $date := "1970-01-01T00:00:00Z" }}{{ with index $posts 0 }}{{ $date = .Date.Format "2006-01-02T15:04:05Z07:00" }}{{ end }}

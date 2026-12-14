@@ -6,6 +6,6 @@
 {{ with $blog }}<a id="blog-search__btn" href="{{ .RelPermalink }}?search=open"{{ if eq $layout "blog/index" }} aria-controls="blog-search" aria-expanded="false"{{ end }}>{{ $menu.search.title | default "search" }}</a>{{ end }}
 {{ end }}
 {{ with .Site.GetPage "/tags" }}<a href="{{ .RelPermalink }}"{{ if in (slice "blog/tags" "blog/posts_by_tag") $layout }} class="menu-active" aria-current="page"{{ end }}>{{ $menu.tags.title | default "tags" }}</a>{{ end }}
-{{ range slice "/blog/archive" "/categories" }}{{ with $.Site.GetPage . }}<a href="{{ .RelPermalink }}"{{ if eq . $ }} class="menu-active" aria-current="page"{{ end }}>{{ lower .Title }}</a>{{ end }}{{ end }}
+{{ range slice "/archive" "/categories" }}{{ with $.Site.GetPage . }}<a href="{{ .RelPermalink }}"{{ if eq . $ }} class="menu-active" aria-current="page"{{ end }}>{{ lower .Title }}</a>{{ end }}{{ end }}
 <a href="{{ partial "url.html" .Site.Params.feeds.path }}" target="_blank" rel="noopener">{{ $menu.feed.title | default "feed" }}</a>
 </nav>

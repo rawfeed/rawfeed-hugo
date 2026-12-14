@@ -3,13 +3,13 @@
 {{ else }}
 {{ if eq .Section "blog" }}{{ partial "blog-index.html" . }}
 {{ else if eq .Section "pixels" }}
-<section class="pixels"><div class="pixels-description"><span>» </span>{{ .Description | markdownify }}</div>
+<section class="pixels{{ if .Site.Params.default.background_focus }} background_focus{{ end }}{{ if .Site.Params.default.rounding }} rounding{{ end }}"><div class="pixels-description"><span>» </span>{{ .Description | markdownify }}</div>
 <h1 class="pixels-title">[ pixels: {{ len .RegularPages }} ]</h1>
-<div class="pixels-grid">{{ range .RegularPages.ByDate.Reverse }}
+<div class="pixels-grid">{{ range $i, $pixel := .RegularPages.ByDate.Reverse }}{{ with $pixel }}{{ if .Params.image.path }}
 <a href="{{ .RelPermalink }}"><div class="pixels-item"><div class="pixels-overlay-card">
-<img src="{{ relURL (strings.TrimPrefix "/" .Params.image.path) }}" alt="{{ .Title }}" decoding="async">
-<div class="overlay"><div class="text-center overlay-content"><small class="date">{{ time.Format ":date_long" .Date }}</small><p class="mb-0 desc">{{ truncate 50 .Plain }}</p></div></div>
-</div></div></a>{{ end }}</div>
+<img src="{{ relURL (strings.TrimPrefix "/" .Params.image.path) }}" alt="{{ .Title }}" decoding="async"{{ if ge $i 6 }} loading="lazy"{{ end }}>
+<div class="overlay"><div class="text-center overlay-content"><small class="date">{{ partial "date.html" (dict "page" $ "value" .Date) }}</small><p class="mb-0 desc">{{ truncate 50 .Plain }}</p></div></div>
+</div></div></a>{{ end }}{{ end }}{{ end }}</div>
 </section>
 {{ else }}{{ .Content }}{{ end }}
 {{ end }}

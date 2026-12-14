@@ -14,7 +14,7 @@ Hugo merges project configuration with theme defaults. Project values override t
 
 ## URL and language settings
 
-`baseURL` in `config/_default/hugo.yaml` defaults to `/`. Set it to the full canonical origin for deployment, such as `https://example.com/`. `relativeURLs` behavior is not customized by this project. For a site mounted below a domain path, configure Hugo's base URL and host support consistently, then inspect generated canonical URLs and assets.
+`baseURL` in `config/_default/hugo.yaml` defaults to `/`. Set it to the full canonical origin for deployment, such as `https://example.com/`. `relativeURLs` behavior is not customized by this project. For a site mounted below a domain path, include the path in `baseURL`, for example `https://example.com/demo/`. When overriding the URL on the command line, pass the same `--baseURL` to build and preview.
 
 `defaultContentLanguage` defaults to `en-us`. `languages.en-us` and `languages.pt-br` define locale, label, and weight. Add language entries here and add corresponding content and interface data. The `lang:add` CLI command prepares files and the config language entry. Interface text is in `data/screen/` and the theme resolves a language-specific screen when available, with default data as fallback.
 
@@ -48,6 +48,8 @@ The following values in `config/_default/params.yaml` control theme defaults.
 The theme's default light accent is `#9D272A` and dark accent is `#F2A99D`. Theme mode defaults to `auto`. Per-language translations for visible labels belong in `data/screen/`.
 
 ## Screen data and localization
+
+Set `navbar.avatar.shape` in `data/screen/navbar.yaml` to `hexagon` (the sample default) or `square` (the fallback for existing configurations). An empty `navbar.avatar.mark` displays the front images. The open and flip switches apply to either shape.
 
 `data/screen/navbar.yaml`, `home.yaml`, `blog.yaml`, `contact.yaml`, `footer.yaml`, `donate.yaml`, `maintenance.yaml`, `page.yaml`, `pixels.yaml`, `pub.yaml`, `resume.yaml`, and `socials.yaml` hold literal YAML data. The checked-in screen text is primarily English. A translated language can provide its own matching YAML data. Translate the values and preserve keys and types because templates access those keys directly.
 

@@ -82,7 +82,8 @@ function reportBuildSize(dir) {
   }
 }
 
-export async function minify(dir = "public") {
+export async function minify(dir = loadConfig().publishDir, base = loadConfig().siteConfig.base) {
+  base = base.replace(/\/$/, "");
   if (!fs.existsSync(dir)) fail("Build the site first");
   const [
     { default: sharp },
@@ -95,7 +96,6 @@ export async function minify(dir = "public") {
     import("terser"),
     import("cheerio"),
   ]);
-  const base = loadConfig().siteConfig.base;
   info("Starting minify process...");
   warn("Minifying JavaScript files...");
   const scripts = files(path.join(dir, "assets/js")).filter((f) => f.endsWith(".js"));

@@ -1,0 +1,1 @@
+{{ return (time.Format (cond (eq (lower .page.Language.Locale) "en-us") "Jan 02, 2006" ":date_medium") (time.AsTime .value).UTC) }}
