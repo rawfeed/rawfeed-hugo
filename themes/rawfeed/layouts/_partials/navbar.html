@@ -40,5 +40,5 @@
 <span class="menu-wrap-link"><a href="{{ .RelPermalink }}"{{ if eq . $ }} class="menu-active" aria-current="page"{{ end }}>{{ lower .LinkTitle }}</a></span>
 {{ end }}{{ end }}
 {{ $files := slice }}{{ if fileExists "static/pub" }}{{ $files = os.ReadDir "static/pub" }}{{ end }}
-{{ if $files }}<span class="menu-wrap-link"><a href="{{ "pub/" | relURL }}">{{ $nav.menu.pub.title | default "pub" }}</a></span>{{ end }}
+{{ if $files }}<span class="menu-wrap-link"><a href="{{ "pub/" | relURL }}" target="_blank" rel="noopener noreferrer">{{ $nav.menu.pub.title | default "pub" }}</a></span>{{ end }}
 </nav></header>

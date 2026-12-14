@@ -31,3 +31,7 @@ Translation uses configured secondary languages in `config/_default/hugo.yaml`; 
 ## Current limits
 
 The shipped Hugo configuration has `baseURL: /`; set the production site URL/base values for deployment. Portuguese content and screen translations are partial. The résumé template and sample data are implemented, but the default data is a sample résumé and must be replaced. Contact submission requires a deployed Google Apps Script endpoint and matching CAPTCHA configuration. Analytics, CAPTCHA, and comments render only when correctly configured; third-party network behavior depends on provider settings and CSP/host policy. `doctor` covers common configuration and output issues but does not verify every host setting or external service.
+
+## GitHub releases
+
+Pushing a tag whose name starts with `v` (for example, `v1.2.0`) runs `.github/workflows/version.yml` and publishes a GitHub Release. The release includes `.tar.gz` and `.zip` archives of the versioned source at that tag, with generated release notes.

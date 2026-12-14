@@ -64,3 +64,5 @@ Astro and Hugo use different content and template systems. The Astro directories
 | `dist/` | Hugo output `public/` by default |
 
 Move values by hand and review each Hugo build. Astro components, integrations, and content helpers do not have automatic converters. The same principle applies to older Jekyll layouts and Liquid includes. Convert Astro include usage into Hugo shortcodes or partials.
+
+The `pub` link in the site navigation opens the public files index in a new browser tab. It is shown when the project has public files configured.
