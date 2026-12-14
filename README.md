@@ -1,11 +1,20 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/rawfeed/rawfeed-brand/refs/heads/main/SVG/rawfeed-mark.svg" alt="RAWFeed" width="120">
-  <h1>Hugo</h1>
-  <p>A RAWFeed theme and starter site for blogs, personal sites, and portfolios.</p>
+  <br>
+  <strong>Hugo</strong>
+  <br><br>
+  <sub>A minimalist, feature-rich RAWFeed site built with Hugo.</sub>
+  <br><br>
   <a href="https://gohugo.io/installation/"><img src="https://img.shields.io/badge/Hugo-0.172.0%2B-FF4088?logo=hugo&logoColor=white" alt="Hugo 0.172.0 or newer"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.23.4%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22.23.4 or newer"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-blue" alt="CC BY 4.0"></a>
+  <br><br>
+  <a href="https://rawfeed.github.io/rawfeed-hugo/docs/">Documentation</a>
 </div>
+
+## About
+
+RAWFeed Hugo is a customizable static site for blogs, personal pages, and portfolios. It combines Hugo's build workflow with RAWFeed's terminal-inspired home page and content tools.
 
 ## Features
 
