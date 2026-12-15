@@ -23,6 +23,8 @@ Use YAML front matter between `---` lines. Blog posts generally define `title`, 
 
 Set `published: false` only when the relevant template or build logic uses that field. Hugo's standard draft control is the `draft` front matter value. Use the archetype and sample content as the reliable schema for each content type.
 
+The centered heading and introductory description on the donate page are Markdown content in `content/donate.md`. The donation methods and their labels remain in `data/screen/donate.yaml`.
+
 ## Shortcodes
 
 The theme provides Hugo shortcodes under `themes/rawfeed/layouts/_shortcodes/`. Here is an example.
