@@ -6,7 +6,7 @@
 <div class="donation__box"><div class="row align-items-center g-4">
 <div class="col-md-2 col-12 text-center"><img class="img-fluid donation__logo" src="{{ partial "url.html" .logo }}" loading="lazy" decoding="async" alt="{{ .name }}"></div>
 <div class="col-md-7 col-12"><h2 class="mb-2 text-capitalize donation__service__name">{{ .name }}</h2><div class="mb-4 donation__service__description">{{ .description | markdownify }}</div>
-{{ if not $copyable }}<a class="fw-bold donation__btn" href="{{ .address }}" target="_blank" rel="noopener">Open</a>{{ end }}</div>
+{{ if not $copyable }}<a class="text-link" href="{{ .address }}" target="_blank" rel="noopener">{{ ($donate.open_button | default dict).text | default "Open" }}</a>{{ end }}</div>
 <div class="col-md-3 col-12 text-center">{{ with .qrcode }}<img src="{{ partial "url.html" . }}" loading="lazy" decoding="async" class="img-fluid clickable-qr donation__qr" alt="QR code" data-bs-toggle="modal" data-bs-target="#qrModal" data-qr="{{ partial "url.html" . }}">{{ end }}</div>
 </div>{{ if $copyable }}<div class="row"><div class="col-12 mt-4 donation__offset_input"><div class="input-group">
 <span class="input-group-text donation__input__label">{{ cond (eq (lower .name) "pix") $donate.input.label.key $donate.input.label.address }}</span>

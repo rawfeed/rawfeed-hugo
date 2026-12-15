@@ -14,7 +14,7 @@
 {{ if in (slice "checkbox" "legacy") $form.type }}<div id="g-recaptcha" class="g-recaptcha contact-form__captcha" data-sitekey="{{ $form.siteKey }}" data-action="{{ $form.action }}"></div>{{ end }}
 {{ if eq $form.type "widget" }}<div id="cf-turnstile" class="cf-turnstile contact-form__captcha" data-sitekey="{{ $form.siteKey }}" data-action="{{ $form.action }}" data-theme="{{ $form.theme }}"></div>{{ end }}
 {{ if eq $form.type "score" }}<small class="contact-form__captcha-notice">{{ $contact.captcha.notice }}</small>{{ end }}
-<div class="d-flex justify-content-end mb-5"><button id="submitButton" type="submit" class="btn contact-form__submit">{{ $contact.button.text }}</button></div>
+<div class="d-flex justify-content-end mb-5"><button id="submitButton" type="submit" class="text-link contact-form__submit">{{ $contact.button.text }}</button></div>
 </form></div><div class="row"><div class="contact-content markdown-content">{{ .Content }}</div></div></div>
 {{ partial "localized-script.html" (dict "page" . "name" "contact.js" "source" "pages/contact.js") }}
 {{ else }}{{ partial "contact-guide.html" . }}{{ end }}

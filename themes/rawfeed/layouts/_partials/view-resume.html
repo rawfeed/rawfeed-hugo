@@ -10,7 +10,7 @@
 {{ range slice "contact" "personal_details" "languages" "education" "skills" }}
 {{ $key := . }}{{ with index $resume.sidebar . }}{{ if .enable }}
 <section class="section {{ if eq $key "contact" }}resume-contact{{ else }}{{ $key }}{{ end }}"><h2 class="section-title">{{ .caption | safeHTML }}</h2>
-{{ range .items }}<div class="section-item{{ if eq $key "contact" }}{{ with .classes }} {{ . }}{{ end }}{{ end }}">{{ with .key | default .title }}<span class="section-item__title">{{ . | safeHTML }}</span>{{ end }}{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .value | safeHTML }}</a>{{ else }}{{ .value | safeHTML }}{{ end }}</div>{{ end }}
+{{ range .items }}<div class="section-item{{ if eq $key "contact" }}{{ with .classes }} {{ . }}{{ end }}{{ end }}">{{ with .key | default .title }}<span class="section-item__title">{{ . | safeHTML }}</span>{{ end }}{{ if .link }}{{ $href := .link }}{{ if and (eq $key "contact") (findRE `^[^[:space:]:/@]+@[^[:space:]:/@]+$` $href) }}{{ $href = printf "mailto:%s" $href }}{{ end }}<a href="{{ $href }}"{{ if not (hasPrefix (lower $href) "mailto:") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .value | safeHTML }}</a>{{ else }}{{ .value | safeHTML }}{{ end }}</div>{{ end }}
 {{ range .names }}<div class="section-item">{{ .value | safeHTML }}</div>{{ end }}
 {{ range .section }}<div class="section-item{{ if eq $key "skills" }}{{ with .classes }} {{ . }}{{ end }}{{ end }}">
 {{ if eq $key "education" }}<div class="item degree">{{ .degree | safeHTML }}</div><div class="item university">{{ if .link }}<a href="{{ .link }}">{{ .university | safeHTML }}</a>{{ else }}{{ .university | safeHTML }}{{ end }}</div><span class="item time">{{ .time | safeHTML }}</span>
