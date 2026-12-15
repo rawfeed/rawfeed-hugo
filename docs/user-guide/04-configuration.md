@@ -89,3 +89,7 @@ The Astro documentation uses TypeScript files under `_config/` and content direc
 | `dist/` | `public/` |
 
 Astro integrations and components are not executed by Hugo. Recreate required behavior using Hugo templates and shortcodes. There is no automatic Astro-to-Hugo migration command.
+
+## Resume item classes
+
+In `data/screen/resume.yaml`, each object in `sidebar.contact.items` and `sidebar.skills.section` accepts an optional `classes` string. The theme adds its space-separated CSS classes to that contact row or skills group. For example, set `classes: 'mb-4'` to add bottom margin. Leave it empty or omit it to use the default styling.
