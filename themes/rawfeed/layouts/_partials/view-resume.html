@@ -10,9 +10,9 @@
 {{ range slice "contact" "personal_details" "languages" "education" "skills" }}
 {{ $key := . }}{{ with index $resume.sidebar . }}{{ if .enable }}
 <section class="section {{ if eq $key "contact" }}resume-contact{{ else }}{{ $key }}{{ end }}"><h2 class="section-title">{{ .caption | safeHTML }}</h2>
-{{ range .items }}<div class="section-item">{{ with .key | default .title }}<span class="section-item__title">{{ . | safeHTML }}</span>{{ end }}{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .value | safeHTML }}</a>{{ else }}{{ .value | safeHTML }}{{ end }}</div>{{ end }}
+{{ range .items }}<div class="section-item{{ if eq $key "contact" }}{{ with .classes }} {{ . }}{{ end }}{{ end }}">{{ with .key | default .title }}<span class="section-item__title">{{ . | safeHTML }}</span>{{ end }}{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .value | safeHTML }}</a>{{ else }}{{ .value | safeHTML }}{{ end }}</div>{{ end }}
 {{ range .names }}<div class="section-item">{{ .value | safeHTML }}</div>{{ end }}
-{{ range .section }}<div class="section-item">
+{{ range .section }}<div class="section-item{{ if eq $key "skills" }}{{ with .classes }} {{ . }}{{ end }}{{ end }}">
 {{ if eq $key "education" }}<div class="item degree">{{ .degree | safeHTML }}</div><div class="item university">{{ if .link }}<a href="{{ .link }}">{{ .university | safeHTML }}</a>{{ else }}{{ .university | safeHTML }}{{ end }}</div><span class="item time">{{ .time | safeHTML }}</span>
 {{ else }}<div class="group">{{ .group }}:</div><div class="tools">{{ range $i, $tool := .tools }}{{ if $i }}, {{ end }}<span class="tool">{{ $tool }}</span>{{ end }}</div>{{ end }}
 </div>{{ end }}
