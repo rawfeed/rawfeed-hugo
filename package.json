@@ -1,6 +1,6 @@
 {
   "name": "rawfeed-hugo",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "RAWFeed theme and site for Hugo",
   "scripts": {
     "rawfeed": "node scripts/rawfeed.mjs",
