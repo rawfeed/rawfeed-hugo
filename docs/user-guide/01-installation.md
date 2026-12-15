@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- `curl`, `tar`, and Hugo Extended 0.172.0 or newer
+- `curl`, `tar`, and Hugo 0.172.0 or newer. CI uses Hugo Extended.
 - Node.js 22.23.4 or newer and npm
 - Standalone Dart Sass 1.109.0 available as `sass` on `PATH` (not an npm dependency)
 - `zip` for the backup command
@@ -12,7 +12,7 @@ CI uses Node 24, Hugo Extended 0.172.2, standalone Dart Sass 1.109.0, and instal
 
 ## Install Hugo
 
-Choose your operating system in the official guide and follow the steps for Hugo Extended. [Official Hugo installation guide](https://gohugo.io/installation/)
+Choose your operating system in the official guide. CI uses Hugo Extended. [Official Hugo installation guide](https://gohugo.io/installation/)
 
 In the terminal where you will run RAWFeed, use `hugo version` to confirm that the version on your `PATH` is 0.172.0 or newer. If you installed Hugo in a separate location, set `RAWFEED_HUGO` to the path to that executable.
 
